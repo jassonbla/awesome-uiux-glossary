@@ -61,22 +61,14 @@ def main():
     L.append("")
     L.append("## Categories")
     L.append("")
-    # Two columns, filled top to bottom: 01-11 on the left, 12-21 on the right.
-    per = -(-len(cats) // 2)
-    cols = [cats[:per], cats[per:]]
-    L.append("<table>")
-    L.append("<tr>")
-    for col in cols:
-        L.append('<td valign="top">')
-        rows = []
-        for c in col:
-            i = cats.index(c) + 1
-            n = len(by_cat[c["id"]])
-            rows.append(f'<code>{i:02d}</code>&ensp;<a href="{LIVE}/#{c["id"]}">{esc(c["en"])}</a>&ensp;<code>{n}</code>')
-        L.append("<br>\n".join(rows))
-        L.append("</td>")
-    L.append("</tr>")
-    L.append("</table>")
+    # One category per line (a two-column table was too narrow on mobile).
+    # Plain markdown list: "- [01 Name](…#c1) · 11".
+    def md(text):
+        """Escape markdown link-text special characters, leaving & and ' as plain text."""
+        return re.sub(r"([\[\]<>*_\`])", r"\\\1", re.sub(r"<[^>]+>", "", text).strip())
+    for i, c in enumerate(cats, 1):
+        n = len(by_cat[c["id"]])
+        L.append(f'- [{i:02d} {md(c["en"])}]({LIVE}/#{c["id"]}) · {n}')
     L.append("")
     L.append("<details>")
     L.append(f"<summary><b>All {len(terms)} terms</b>, A to Z</summary>")

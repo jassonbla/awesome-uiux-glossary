@@ -8,35 +8,27 @@
 
 ## Categories
 
-<table>
-<tr>
-<td valign="top">
-<code>01</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c1">Input feel &amp; interaction precision</a>&ensp;<code>11</code><br>
-<code>02</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c2">Responsiveness &amp; motion</a>&ensp;<code>9</code><br>
-<code>03</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c3">State management &amp; continuity</a>&ensp;<code>6</code><br>
-<code>04</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c4">Software architecture &amp; reliability</a>&ensp;<code>8</code><br>
-<code>05</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c5">HCI &amp; cognition</a>&ensp;<code>9</code><br>
-<code>06</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c6">Information architecture &amp; navigation</a>&ensp;<code>5</code><br>
-<code>07</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c7">Visual perception &amp; attention</a>&ensp;<code>8</code><br>
-<code>08</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c8">Ergonomics</a>&ensp;<code>2</code><br>
-<code>09</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c9">Visual craft &amp; typography</a>&ensp;<code>7</code><br>
-<code>10</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c10">Accessibility &amp; inclusive design</a>&ensp;<code>2</code><br>
-<code>11</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c11">AI interaction design</a>&ensp;<code>3</code>
-</td>
-<td valign="top">
-<code>12</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c12">Game feel</a>&ensp;<code>3</code><br>
-<code>13</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c13">Formal methods &amp; logic</a>&ensp;<code>4</code><br>
-<code>14</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c14">Visual styles</a>&ensp;<code>10</code><br>
-<code>15</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c15">Lighting &amp; texture</a>&ensp;<code>10</code><br>
-<code>16</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c16">Animation</a>&ensp;<code>8</code><br>
-<code>17</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c17">Mouse interactions</a>&ensp;<code>10</code><br>
-<code>18</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c18">Scrolling</a>&ensp;<code>9</code><br>
-<code>19</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c19">Typography effects</a>&ensp;<code>10</code><br>
-<code>20</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c20">Layout</a>&ensp;<code>11</code><br>
-<code>21</code>&ensp;<a href="https://awesome-uiux-glossary.vercel.app/#c21">UX patterns</a>&ensp;<code>7</code>
-</td>
-</tr>
-</table>
+- [01 Input feel & interaction precision](https://awesome-uiux-glossary.vercel.app/#c1) · 11
+- [02 Responsiveness & motion](https://awesome-uiux-glossary.vercel.app/#c2) · 9
+- [03 State management & continuity](https://awesome-uiux-glossary.vercel.app/#c3) · 6
+- [04 Software architecture & reliability](https://awesome-uiux-glossary.vercel.app/#c4) · 8
+- [05 HCI & cognition](https://awesome-uiux-glossary.vercel.app/#c5) · 9
+- [06 Information architecture & navigation](https://awesome-uiux-glossary.vercel.app/#c6) · 5
+- [07 Visual perception & attention](https://awesome-uiux-glossary.vercel.app/#c7) · 8
+- [08 Ergonomics](https://awesome-uiux-glossary.vercel.app/#c8) · 2
+- [09 Visual craft & typography](https://awesome-uiux-glossary.vercel.app/#c9) · 7
+- [10 Accessibility & inclusive design](https://awesome-uiux-glossary.vercel.app/#c10) · 2
+- [11 AI interaction design](https://awesome-uiux-glossary.vercel.app/#c11) · 3
+- [12 Game feel](https://awesome-uiux-glossary.vercel.app/#c12) · 3
+- [13 Formal methods & logic](https://awesome-uiux-glossary.vercel.app/#c13) · 4
+- [14 Visual styles](https://awesome-uiux-glossary.vercel.app/#c14) · 10
+- [15 Lighting & texture](https://awesome-uiux-glossary.vercel.app/#c15) · 10
+- [16 Animation](https://awesome-uiux-glossary.vercel.app/#c16) · 8
+- [17 Mouse interactions](https://awesome-uiux-glossary.vercel.app/#c17) · 10
+- [18 Scrolling](https://awesome-uiux-glossary.vercel.app/#c18) · 9
+- [19 Typography effects](https://awesome-uiux-glossary.vercel.app/#c19) · 10
+- [20 Layout](https://awesome-uiux-glossary.vercel.app/#c20) · 11
+- [21 UX patterns](https://awesome-uiux-glossary.vercel.app/#c21) · 7
 
 <details>
 <summary><b>All 152 terms</b>, A to Z</summary>
