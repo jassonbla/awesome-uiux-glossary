@@ -85,7 +85,6 @@ main{max-width:760px;padding:32px 0 120px;min-width:0}
 section.cat{margin-top:64px}
 section.cat > header{border-bottom:1px solid var(--fg);padding-bottom:10px;margin-bottom:8px}
 section.cat h2{font-size:1.5rem;letter-spacing:-.02em;margin:0;line-height:1.3}
-section.cat h2 small{display:block;font-size:0.8125rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
 section.cat .cat-desc{color:var(--muted);font-size:0.9062rem;margin:8px 0 0}
 .term{padding:28px 0 30px;border-bottom:1px solid var(--line)}
 .term h3{font-size:1.25rem;margin:0;letter-spacing:-.015em;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
@@ -577,7 +576,6 @@ main{padding:32px 0 64px}
 .abbrs b{font-size:.75rem;margin-right:8px}
 .legend{font-size:.875rem}
 section.cat > header{padding-bottom:8px}
-section.cat h2 small{font-size:.875rem;margin-top:4px}
 section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .term{padding:32px 0}
 .term h3 a.anchor{font-size:1rem}
@@ -753,7 +751,6 @@ main{max-width:56rem}
 /* --- categories + terms: 20 / 17 / 15 --- */
 section.cat > header{border-bottom:1px solid var(--line)}
 section.cat h2{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
-section.cat h2 small{font-size:.8125rem;font-weight:400}
 section.cat .cat-desc{font-size:.8125rem}
 .term h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
 .term h3 a.anchor{border-radius:0;font-size:.875rem}
@@ -832,8 +829,6 @@ footer.foot{font-size:.8125rem}
 .term h3{column-gap:.35em}
 .term h3 a.anchor{position:relative;min-width:0;padding:0;justify-content:flex-start;margin:-6px 0}
 .term h3 a.anchor::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,32px);height:max(100%,32px);transform:translate(-50%,-50%)}
-/* --- category count: small muted number on the heading line, like the sidebar counts --- */
-section.cat h2 small.cat-n{display:inline;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted);margin:0 0 0 .5em;letter-spacing:0;vertical-align:.15em;font-variant-numeric:tabular-nums}
 /* --- one shared measure for text blocks in terms and category intros (fixed rem, not ch per font size) --- */
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
@@ -3401,8 +3396,7 @@ DEMOS['swipe-actions'] = root => {
     CATS.forEach(c => {
       const terms = TERMS.filter(t => t.cat===c.id);
       const name = LANG==='ko' ? c.ko : LANG==='cn' ? c.zh : c.en;
-      const sub = nTerms(terms.length);
-      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name} <small class="cat-n" aria-label="${sub}">${terms.length}</small></h2><p class="cat-desc">${c.desc}</p></header></section>`);
+      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
         const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span><a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);

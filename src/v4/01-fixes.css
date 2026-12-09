@@ -63,7 +63,6 @@ main{padding:32px 0 64px}
 .abbrs b{font-size:.75rem;margin-right:8px}
 .legend{font-size:.875rem}
 section.cat > header{padding-bottom:8px}
-section.cat h2 small{font-size:.875rem;margin-top:4px}
 section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .term{padding:32px 0}
 .term h3 a.anchor{font-size:1rem}

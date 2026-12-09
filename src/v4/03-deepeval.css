@@ -88,7 +88,6 @@ main{max-width:56rem}
 /* --- categories + terms: 20 / 17 / 15 --- */
 section.cat > header{border-bottom:1px solid var(--line)}
 section.cat h2{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
-section.cat h2 small{font-size:.8125rem;font-weight:400}
 section.cat .cat-desc{font-size:.8125rem}
 .term h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
 .term h3 a.anchor{border-radius:0;font-size:.875rem}
@@ -167,8 +166,6 @@ footer.foot{font-size:.8125rem}
 .term h3{column-gap:.35em}
 .term h3 a.anchor{position:relative;min-width:0;padding:0;justify-content:flex-start;margin:-6px 0}
 .term h3 a.anchor::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,32px);height:max(100%,32px);transform:translate(-50%,-50%)}
-/* --- category count: small muted number on the heading line, like the sidebar counts --- */
-section.cat h2 small.cat-n{display:inline;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted);margin:0 0 0 .5em;letter-spacing:0;vertical-align:.15em;font-variant-numeric:tabular-nums}
 /* --- one shared measure for text blocks in terms and category intros (fixed rem, not ch per font size) --- */
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
