@@ -219,12 +219,14 @@ footer.foot{font-size:.8125rem}
 .ac-alt.mono{font-family:var(--mono)}
 .ac-o mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;border-radius:0;padding:0}
 .ac-empty{margin:0;padding:12px;color:var(--muted);font-size:.875rem}
-/* overlay backdrop: always covers the whole screen (large + extra bottom bleed); never moved by visualViewport.
-   The inner sheet tracks the visual viewport (top = offsetTop, height = visualViewport.height) so the input row stays at the visible top when iOS shifts the layout viewport */
-.sov{position:fixed;top:0;left:0;right:0;width:auto;height:100vh;height:100lvh;z-index:80;background:var(--bg);color:var(--fg);overscroll-behavior:none;touch-action:none}
+/* overlay backdrop: always covers the whole screen (large viewport + extra bottom bleed); never moved by visualViewport.
+   The inner sheet is pinned at top:0; only its height follows visualViewport.height so results end above the keyboard. */
+.sov{position:fixed;top:0;left:0;right:0;width:auto;height:100vh;height:100lvh;z-index:80;background:var(--bg);color:var(--fg);overscroll-behavior:none;touch-action:none;overflow:hidden;transition:none;animation:none}
 .sov[hidden]{display:none}
 .sov::after{content:"";position:absolute;left:0;right:0;top:100%;height:40vh;background:var(--bg);pointer-events:none}
-.sov-sheet{position:absolute;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;touch-action:auto}
+/* sheet pinned at the overlay top; only its height follows the visible viewport (keyboard) */
+.sov{--sov-h:100%}
+.sov-sheet{position:absolute;left:0;right:0;top:0;height:var(--sov-h);display:flex;flex-direction:column;touch-action:auto;overflow:hidden;transition:none;animation:none}
 .sov-bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--bg)}
 .sov-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 10px;border:1px solid var(--ctl-border);border-radius:0;color:var(--muted)}
 .sov-field:focus-within{border-color:var(--fg)}
@@ -264,4 +266,8 @@ html.sov-open body{position:fixed;left:0;right:0;width:100%}
   .lm{display:block}
   #lang{display:none}
 }
+/* --- button labels centered vertically: .btn spans become flex items in flex rows (blockified), so tall touch min-heights left the label at the top.
+   inline-flex + align-items:center centers it at any height. justify-content is intentionally unset: when a .btn is stretched to full width its text box fills the
+   button and text-align (e.g. left in the Semantic distance demo) keeps working; inline-sized buttons shrink to their label so horizontal position is unchanged. --- */
+.btn,button.btn,summary.btn{display:inline-flex;align-items:center}
 </style>

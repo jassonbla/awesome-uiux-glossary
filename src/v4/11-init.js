@@ -208,19 +208,16 @@
 
   // phones / narrow touch: icon button -> full-screen overlay
   const MQ_ICON = matchMedia('(max-width:560px), (pointer:coarse) and (max-width:980px)');
-  const sov = $('#sov'), sheet = $('#sovsheet'), sq = $('#sq'), qbtn = $('#qbtn'), sclose = $('#sclose'), shint = $('#shint'), slist = $('#sq-list'), sempty = $('#sempty'), sstat = $('#sstat');
+  const sov = $('#sov'), sq = $('#sq'), qbtn = $('#qbtn'), sclose = $('#sclose'), shint = $('#shint'), slist = $('#sq-list'), sempty = $('#sempty'), sstat = $('#sstat');
   const INERT = ['#hdr', '.layout', 'footer.foot', '#totop'];
   let sovOpen = false, sovPushed = false, backPending = false;
   const ov = makeAC({input: sq, list: slist, status: m => { sstat.textContent = m; },
     show: (has, n) => { shint.hidden = has; slist.hidden = n === 0; sempty.hidden = !(has && n === 0); },
     pick: t => closeSov({pick: t}) });
-  // the backdrop (.sov) is never moved or resized; only the inner sheet follows the visual viewport, so the input row stays at the visible top
-  let fitQueued = false;
+  // The overlay and its input row are pinned to top:0 and never moved. visualViewport is used only to size the sheet to the visible height,
+  // so the results list ends above the keyboard. Applied synchronously in the viewport event, no transition, no timers.
   const fitSov = () => { const vv = window.visualViewport; if(!vv || !sovOpen) return;
-    const top = Math.max(0, vv.offsetTop), h = vv.height;
-    sheet.style.transform = top ? `translateY(${top}px)` : '';
-    sheet.style.height = Math.max(120, Math.round(h)) + 'px'; };
-  const queueFit = () => { if(fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitSov(); }); };
+    sov.style.setProperty('--sov-h', Math.max(120, Math.round(vv.height * 100) / 100) + 'px'); };
   // body scroll lock: position:fixed on body (overflow:hidden alone is unreliable on iOS); scrollY saved and restored
   let lockY = 0;
   const lockBody = () => { lockY = scrollY; document.body.style.top = -lockY + 'px'; };
@@ -228,13 +225,15 @@
   function openSov(fromPop){
     if(sovOpen) return; sovOpen = true;
     lockBody(); sov.hidden = false; sov.setAttribute('aria-hidden', 'false'); root.classList.add('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = true; });
-    sq.value = ''; ov.render(); fitSov(); sq.focus();  // focus inside the tap handler so iOS raises the keyboard
+    sq.value = ''; ov.render(); fitSov(); sq.focus({preventScroll:true});  // synchronous focus inside the tap gesture so iOS raises the keyboard; no scroll-into-view
     if(!fromPop){ try{ history.pushState({sov:1}, '', location.href); sovPushed = true; }catch(err){ sovPushed = false; } } else sovPushed = true;
   }
   function closeSov(opt){ opt = opt || {};
     if(!sovOpen) return; sovOpen = false;
-    sov.hidden = true; sov.setAttribute('aria-hidden', 'true'); sheet.style.transform = sheet.style.height = ''; root.classList.remove('sov-open'); unlockBody(true); INERT.forEach(s => { const e = $(s); if(e) e.inert = false; });
-    sq.blur(); sq.value = '';
+    sq.blur(); sq.value = '';  // dismiss the keyboard while the overlay still covers the page
+    // restore the page scroll while the overlay still covers it, then hide the overlay: one frame, no flash at a wrong scroll position
+    root.classList.remove('sov-open'); unlockBody(!opt.pick);
+    sov.hidden = true; sov.setAttribute('aria-hidden', 'true'); sov.style.removeProperty('--sov-h'); INERT.forEach(s => { const e = $(s); if(e) e.inert = false; });
     const wasPushed = sovPushed; sovPushed = false;
     if(opt.pick){ goTerm(opt.pick, wasPushed); return; }  // replace the overlay's history entry with the term's hash: no junk entry left behind
     if(wasPushed && !opt.fromPop){ backPending = true; history.back(); }
@@ -250,11 +249,9 @@
     if(sovOpen) closeSov({fromPop:true});
     else if(e.state && e.state.sov && MQ_ICON.matches) openSov(true); });
   MQ_ICON.addEventListener('change', () => { if(sovOpen) closeSov(); });
-  if(window.visualViewport){ visualViewport.addEventListener('resize', queueFit); visualViewport.addEventListener('scroll', queueFit); }
-  addEventListener('resize', queueFit); addEventListener('orientationchange', () => setTimeout(queueFit, 250));
-  // iOS: the keyboard animates in after focus; re-fit a few times so a missed viewport event cannot leave the sheet short
-  sq.addEventListener('focus', () => { [50, 300, 600].forEach(t => setTimeout(fitSov, t)); });
-  sq.addEventListener('blur', () => { [50, 300, 600].forEach(t => setTimeout(fitSov, t)); });
+  if(window.visualViewport){ visualViewport.addEventListener('resize', fitSov); visualViewport.addEventListener('scroll', fitSov); }
+  addEventListener('resize', fitSov);
+  sq.addEventListener('focus', fitSov); sq.addEventListener('blur', fitSov);  // synchronous re-fit, no timers
   // touch on the backdrop / non-scrollable parts must not scroll the page behind
   sov.addEventListener('touchmove', e => { if(!e.target.closest('.ac-list') && e.cancelable) e.preventDefault(); }, {passive:false});
 
