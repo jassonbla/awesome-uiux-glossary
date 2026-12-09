@@ -1,16 +1,16 @@
 // ---------- c7 ----------
 function scene(missing){ // SVG desk scene; `missing` index hides/changes one item
   const it = [
-    `<rect x="40" y="150" width="560" height="14" rx="3" fill="#8b5e3c"/>`,
-    `<rect x="70" y="80" width="120" height="70" rx="6" fill="#334155"/><rect x="78" y="88" width="104" height="54" rx="3" fill="#60a5fa"/>`,
+    `<rect x="40" y="150" width="560" height="14" fill="#8b5e3c"/>`,
+    `<rect x="70" y="80" width="120" height="70" fill="#334155"/><rect x="78" y="88" width="104" height="54" fill="#60a5fa"/>`,
     `<rect x="122" y="150" width="16" height="0"/>`,
     `<circle cx="250" cy="132" r="18" fill="#ef4444"/>`,
-    `<rect x="300" y="110" width="40" height="40" rx="6" fill="#f59e0b"/>`,
+    `<rect x="300" y="110" width="40" height="40" fill="#f59e0b"/>`,
     `<path d="M400,150 L420,70 L440,150 Z" fill="#10b981"/>`,
-    missing===6 ? `<rect x="470" y="95" width="56" height="55" rx="8" fill="#6366f1"/>` : `<rect x="470" y="95" width="56" height="55" rx="8" fill="#ec4899"/>`,
+    missing===6 ? `<rect x="470" y="95" width="56" height="55" fill="#6366f1"/>` : `<rect x="470" y="95" width="56" height="55" fill="#ec4899"/>`,
     `<circle cx="560" cy="60" r="22" fill="#fde047"/>`,
-    missing===8 ? '' : `<rect x="210" y="40" width="70" height="40" rx="4" fill="#a3a3a3"/><line x1="245" y1="80" x2="245" y2="110" stroke="#a3a3a3" stroke-width="4"/>`,
-    `<rect x="360" y="20" width="60" height="44" rx="4" fill="#e5e7eb" stroke="#9ca3af"/>`
+    missing===8 ? '' : `<rect x="210" y="40" width="70" height="40" fill="#a3a3a3"/><line x1="245" y1="80" x2="245" y2="110" stroke="#a3a3a3" stroke-width="4"/>`,
+    `<rect x="360" y="20" width="60" height="44" fill="#e5e7eb" stroke="#9ca3af"/>`
   ];
   return it.join('');
 }
@@ -230,8 +230,8 @@ DEMOS.trust = root => {
    <text x="95" y="60" font-size="13" font-weight="700" style="fill:var(--bad)"${Tx(871)}"95" y="78" font-size="11.5" style="fill:var(--muted)"${Tx(872)}
    <text x="270" y="195" font-size="13" font-weight="700" style="fill:var(--warn)"${Tx(873)}"270" y="211" font-size="11.5" style="fill:var(--muted)"${Tx(874)}
    <text x="380" y="240" text-anchor="end" font-size="11.5" style="fill:var(--muted)"${Tx(875)}"76" y="16" font-size="11.5" style="fill:var(--muted)"${Tx(876)}
-   <g transform="translate(410,40)"><rect width="215" height="170" rx="10" style="fill:var(--surface);stroke:var(--line)"/>
+   <g transform="translate(410,40)"><rect width="215" height="170" style="fill:var(--surface);stroke:var(--line)"/>
      <text x="14" y="26" font-size="12.5" font-weight="700"${Tx(877)}"14" y="48" font-size="12"${Tx(878)}"14" y="64" font-size="12"${Tx(879)}
-     <rect x="14" y="80" width="120" height="8" rx="4" style="fill:var(--line2)"/><rect x="14" y="80" width="78" height="8" rx="4" style="fill:var(--warn)"/><text x="140" y="88" font-size="11" style="fill:var(--muted)"${Tx(880)}
+     <rect x="14" y="80" width="120" height="8" style="fill:var(--line2)"/><rect x="14" y="80" width="78" height="8" style="fill:var(--warn)"/><text x="140" y="88" font-size="11" style="fill:var(--muted)"${Tx(880)}
      <text x="14" y="112" font-size="11.5" style="fill:var(--accent)"${Tx(881)}"14" y="134" font-size="11" style="fill:var(--muted)"${Tx(882)}"14" y="150" font-size="11" style="fill:var(--muted)"${Tx(883)}`;
 };

@@ -40,8 +40,8 @@ DEMOS.gulfs = root => {
   const s = shell(root, Tx(556));
   s.body.innerHTML = `<svg class="svgfig" viewBox="0 0 640 230" role="img" aria-label="${Tx(557)}">
    <defs><marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--fg)"/></marker></defs>
-   <rect x="20" y="70" width="140" height="90" rx="14" style="fill:var(--surface);stroke:var(--line2)"/><text x="90" y="110" text-anchor="middle" font-size="15" font-weight="700"${Tx(558)}"90" y="132" text-anchor="middle" font-size="12" style="fill:var(--muted)"${Tx(559)}
-   <rect x="480" y="70" width="140" height="90" rx="14" style="fill:var(--surface);stroke:var(--line2)"/><text x="550" y="110" text-anchor="middle" font-size="15" font-weight="700"${Tx(560)}"550" y="132" text-anchor="middle" font-size="12" style="fill:var(--muted)"${Tx(561)}
+   <rect x="20" y="70" width="140" height="90" style="fill:var(--surface);stroke:var(--line2)"/><text x="90" y="110" text-anchor="middle" font-size="15" font-weight="700"${Tx(558)}"90" y="132" text-anchor="middle" font-size="12" style="fill:var(--muted)"${Tx(559)}
+   <rect x="480" y="70" width="140" height="90" style="fill:var(--surface);stroke:var(--line2)"/><text x="550" y="110" text-anchor="middle" font-size="15" font-weight="700"${Tx(560)}"550" y="132" text-anchor="middle" font-size="12" style="fill:var(--muted)"${Tx(561)}
    <path d="M160,90 C260,30 380,30 480,90" fill="none" style="stroke:var(--fg)" stroke-width="2" marker-end="url(#arrG)"/>
    <path d="M480,140 C380,200 260,200 160,140" fill="none" style="stroke:var(--fg)" stroke-width="2" marker-end="url(#arrG)"/>
    <text x="320" y="30" text-anchor="middle" font-size="14" font-weight="700"${Tx(562)}"320" y="50" text-anchor="middle" font-size="12" style="fill:var(--muted)"${Tx(563)}

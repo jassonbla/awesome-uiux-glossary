@@ -2,7 +2,7 @@
 DEMOS['magnetic-button'] = root => {
   const s = shell(root, Tx(1284));
   let k=.35, R=90;
-  s.body.innerHTML = pairHTML(Tx(1285), Tx(1286), side => `<div class="mb-st v2-center" data-side="${side}" style="height:130px;background:var(--surface);border-radius:8px"><button class="btn primary mb-${side}" style="padding:12px 22px"${Tx(1287)}`);
+  s.body.innerHTML = pairHTML(Tx(1285), Tx(1286), side => `<div class="mb-st v2-center" data-side="${side}" style="height:130px;background:var(--surface);border-radius:var(--r)"><button class="btn primary mb-${side}" style="padding:12px 22px"${Tx(1287)}`);
   $$('.mb-st', s.body).forEach(st => { if(st.dataset.side!=='good') return; const b=$('button',st); st.addEventListener('pointermove', e => { if(e.pointerType==='touch') return; const r=b.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2; const dx=e.clientX-cx, dy=e.clientY-cy; const d=Math.hypot(dx,dy); if(d<R){ b.style.transition='transform .1s'; b.style.transform=`translate(${dx*k}px,${dy*k}px)`; } else { b.style.transform=''; b.style.transition='transform .35s cubic-bezier(.2,1.4,.4,1)'; } }); st.addEventListener('pointerleave', () => { b.style.transition='transform .35s cubic-bezier(.2,1.4,.4,1)'; b.style.transform=''; }); });
   s.add(rg(Tx(1288),0,.7,.05,.35,v=>{k=v;},v=>v.toFixed(2))); s.add(rg(Tx(1289),30,160,5,90,v=>{R=v;},v=>v+'px'));
 };
@@ -19,7 +19,7 @@ DEMOS['3d-tilt'] = root => {
 
 DEMOS['hover-reveal'] = root => {
   const s = shell(root, Tx(1293));
-  s.body.innerHTML = pairHTML(Tx(1294), Tx(1295), side => `<div class="hr-${side}" style="border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px"${Tx(1296)}"btn sm hr-b" style="opacity:0"${Tx(1297)}"readout"></div>`);
+  s.body.innerHTML = pairHTML(Tx(1294), Tx(1295), side => `<div class="hr-${side}" style="border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px"${Tx(1296)}"btn sm hr-b" style="opacity:0"${Tx(1297)}"readout"></div>`);
   const touch = matchMedia('(hover: none)').matches;
   $$('.hr-bad,.hr-good', s.body).forEach(c => { const good=c.classList.contains('hr-good'), b=$('.hr-b',c), ro=c.nextElementSibling;
     const show=(v,why)=>{ b.style.opacity=v?1:0; ro.textContent = v ? `${Tx(1298,why)}` : Tx(1299); };
@@ -47,7 +47,7 @@ DEMOS['cursor-trail'] = root => {
 DEMOS['custom-cursor'] = root => {
   const s = shell(root, Tx(1312));
   let sp=.35;
-  s.body.innerHTML = pairHTML(Tx(1313), Tx(1314), side => `<div class="cc-st" data-side="${side}" style="height:150px;background:var(--surface);border-radius:8px;position:relative;overflow:hidden;${side==='good'?'cursor:none':''}"><div class="v2-center" style="height:100%;gap:10px"><button class="btn"${Tx(1315)}"btn"${Tx(1316)}${side==='good'?'<div class="cc-dot" style="position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--fg);border-radius:50%;pointer-events:none;opacity:0;transition:width .15s,height .15s,margin .15s,background .15s"></div>':''}</div>`);
+  s.body.innerHTML = pairHTML(Tx(1313), Tx(1314), side => `<div class="cc-st" data-side="${side}" style="height:150px;background:var(--surface);border-radius:var(--r);position:relative;overflow:hidden;${side==='good'?'cursor:none':''}"><div class="v2-center" style="height:100%;gap:10px"><button class="btn"${Tx(1315)}"btn"${Tx(1316)}${side==='good'?'<div class="cc-dot" style="position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid var(--fg);border-radius:50%;pointer-events:none;opacity:0;transition:width .15s,height .15s,margin .15s,background .15s"></div>':''}</div>`);
   const st=$('.cc-st[data-side=good]',s.body), dot=$('.cc-dot',s.body); let tx=0,ty=0,x=0,y=0,on=false,big=false;
   st.addEventListener('pointermove',e=>{ const r=st.getBoundingClientRect(); tx=e.clientX-r.left; ty=e.clientY-r.top; if(!on){ on=true; x=tx; y=ty; dot.style.opacity=1; } const b=!!e.target.closest('button'); if(b!==big){ big=b; const z=b?44:18; dot.style.width=dot.style.height=z+'px'; dot.style.margin=`-${z/2}px 0 0 -${z/2}px`; dot.style.background=b?'color-mix(in srgb,var(--fg) 15%,transparent)':'transparent'; } }); st.addEventListener('pointerleave',()=>{ on=false; dot.style.opacity=0; });
   const loop=makeLoop(root,()=>{ x+=(tx-x)*sp; y+=(ty-y)*sp; dot.style.transform=`translate(${x}px,${y}px)`; },{auto:true}); s.add(rg(Tx(1317),.05,1,.05,.35,v=>{sp=v;},v=>v.toFixed(2)));
@@ -80,6 +80,6 @@ DEMOS['particle-trail'] = root => {
 
 DEMOS['cursor-following-gradient'] = root => {
   const s = shell(root, Tx(1327));
-  s.body.innerHTML = pairHTML(Tx(1328), Tx(1329), side => `<div class="cfg-${side}" style="--x:50%;--y:50%;border-radius:12px;padding:20px 16px;color:#fff;font:600 14px var(--sans);touch-action:none;position:relative;background:${side==='bad'?'#4338ca':'radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,.45), rgba(255,255,255,0) 55%), #4338ca'}"${Tx(1330)}"small" style="color:#ddd"${Tx(1331)}`);
+  s.body.innerHTML = pairHTML(Tx(1328), Tx(1329), side => `<div class="cfg-${side}" style="--x:50%;--y:50%;border-radius:var(--r);padding:20px 16px;color:#fff;font:600 14px var(--sans);touch-action:none;position:relative;background:${side==='bad'?'#4338ca':'radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,.45), rgba(255,255,255,0) 55%), #4338ca'}"${Tx(1330)}"small" style="color:#ddd"${Tx(1331)}`);
   const g=$('.cfg-good',s.body); const mv=e=>{ const r=g.getBoundingClientRect(); g.style.setProperty('--x',(e.clientX-r.left)+'px'); g.style.setProperty('--y',(e.clientY-r.top)+'px'); }; g.addEventListener('pointermove',mv); g.addEventListener('pointerdown',mv);
 };

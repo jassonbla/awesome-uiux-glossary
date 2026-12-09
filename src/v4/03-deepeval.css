@@ -270,4 +270,8 @@ html.sov-open body{position:fixed;left:0;right:0;width:100%}
    inline-flex + align-items:center centers it at any height. justify-content is intentionally unset: when a .btn is stretched to full width its text box fills the
    button and text-align (e.g. left in the Semantic distance demo) keeps working; inline-sized buttons shrink to their label so horizontal position is unchanged. --- */
 .btn,button.btn,summary.btn{display:inline-flex;align-items:center}
+/* --- demo internals: one radius token (--r:0). Paired panels share one label row so both stages start on the same line. Inputs share the 12px row padding. --- */
+.pair>.panel>.tag:first-child{display:flex}
+.demo .field{padding-inline-start:12px!important}
+.demo input.field,.demo textarea.field{padding-inline-end:12px!important}
 </style>

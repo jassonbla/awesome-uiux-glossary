@@ -159,7 +159,7 @@ DEMOS.persist = root => {
 DEMOS['restore-state'] = root => {
   const s = shell(root, Tx(389));
   s.add(btn(Tx(390), () => relaunch(), 'primary'));
-  s.body.innerHTML = pairHTML(Tx(391), Tx(392), () => `<div class="mini-app" style="padding:8px"></div>`);
+  s.body.innerHTML = pairHTML(Tx(391), Tx(392), () => `<div class="mini-app" style="padding:8px;height:150px"></div>`);
   const apps = $$('.panel', s.body).map(p => ({good:p.dataset.side==='good', el:$('.mini-app',p), st:{tab:Tx(393),q:'',only:false}}));
   function render(a){ const {tab,q,only}=a.st; a.el.innerHTML = `<div class="seg" role="tablist">${[Tx(394),Tx(395),Tx(396)].map(t=>`<button role="tab" aria-selected="${t===tab}" tabindex="${t===tab?0:-1}" data-t="${t}">${t}</button>`).join('')}</div><div role="tabpanel" style="margin-top:10px">${tab===Tx(397)?`<input class="field" placeholder="${Tx(398)}" value="${q.replace(/"/g,'&quot;')}"><label class="chk" style="margin-top:8px"><input type="checkbox" ${only?'checked':''}${Tx(399)}`: tab===Tx(400)?Tx(401):Tx(402)}</div>`;
     $$('[data-t]',a.el).forEach(b => b.onclick = () => { a.st.tab=b.dataset.t; render(a); });
@@ -189,14 +189,14 @@ DEMOS.resumption = root => {
    <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--warn)" stroke-width="2"/></pattern></defs>
    <text x="0" y="18" font-size="12" fill="var(--muted)"${Tx(423)}
    <g transform="translate(0,40)"><text x="0" y="14" font-size="12"${Tx(424)}
-     <rect x="110" y="0" width="200" height="22" rx="4" fill="var(--fg)" opacity=".85"/><text x="120" y="15" font-size="11" fill="var(--bg)" style="fill:var(--bg)"${Tx(425)}
-     <rect x="310" y="0" width="90" height="22" rx="4" fill="var(--accent)" opacity=".8"/><text x="318" y="15" font-size="11" style="fill:#fff"${Tx(426)}
+     <rect x="110" y="0" width="200" height="22" fill="var(--fg)" opacity=".85"/><text x="120" y="15" font-size="11" fill="var(--bg)" style="fill:var(--bg)"${Tx(425)}
+     <rect x="310" y="0" width="90" height="22" fill="var(--accent)" opacity=".8"/><text x="318" y="15" font-size="11" style="fill:#fff"${Tx(426)}
      <rect x="400" y="0" width="130" height="22" fill="url(#hatch)" opacity=".7"/><text x="410" y="40" font-size="11" fill="var(--warn)" style="fill:var(--warn)"${Tx(427)}
-     <rect x="530" y="0" width="110" height="22" rx="4" fill="var(--fg)" opacity=".85"/></g>
+     <rect x="530" y="0" width="110" height="22" fill="var(--fg)" opacity=".85"/></g>
    <g transform="translate(0,120)"><text x="0" y="14" font-size="12"${Tx(428)}
-     <rect x="110" y="0" width="200" height="22" rx="4" fill="var(--fg)" opacity=".85"/><text x="120" y="15" font-size="11" style="fill:var(--bg)"${Tx(429)}
-     <rect x="310" y="0" width="90" height="22" rx="4" fill="var(--accent)" opacity=".8"/><text x="318" y="15" font-size="11" style="fill:#fff"${Tx(430)}
+     <rect x="110" y="0" width="200" height="22" fill="var(--fg)" opacity=".85"/><text x="120" y="15" font-size="11" style="fill:var(--bg)"${Tx(429)}
+     <rect x="310" y="0" width="90" height="22" fill="var(--accent)" opacity=".8"/><text x="318" y="15" font-size="11" style="fill:#fff"${Tx(430)}
      <rect x="400" y="0" width="35" height="22" fill="url(#hatch)" opacity=".7"/>
-     <rect x="435" y="0" width="205" height="22" rx="4" fill="var(--fg)" opacity=".85"/><text x="400" y="40" font-size="11" fill="var(--good)" style="fill:var(--good)"${Tx(431)}
+     <rect x="435" y="0" width="205" height="22" fill="var(--fg)" opacity=".85"/><text x="400" y="40" font-size="11" fill="var(--good)" style="fill:var(--good)"${Tx(431)}
   </svg>`;
 };

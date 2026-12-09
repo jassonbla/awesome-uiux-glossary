@@ -297,5 +297,16 @@
   let saved = null; try{ saved = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); }catch(e){}
   const back = saved && saved.id && (navType==='reload' || navType==='back_forward') && document.getElementById(saved.id);
   if(back){ prime(back); settle(back, saved.off); } else if(location.hash) goHash();
+  // paired panels (bad | good): give both label rows the same height, so the two stages start on one line even when one label wraps
+  const eqTags = pair => {
+    const tags = [...pair.querySelectorAll(':scope > .panel > .tag:first-child')]; if(tags.length < 2) return;
+    tags.forEach(t => { t.style.minHeight = ''; });
+    if(getComputedStyle(pair).gridTemplateColumns.split(' ').length < 2) return;
+    const h = Math.max(...tags.map(t => t.getBoundingClientRect().height));
+    tags.forEach(t => { t.style.minHeight = h + 'px'; });
+  };
+  const tagRO = new ResizeObserver(es => { const seen = new Set(); es.forEach(e => { const p = e.target.closest('.pair'); if(p && !seen.has(p)){ seen.add(p); eqTags(p); } }); });
+  const watchPairs = () => $$('.pair', content).forEach(p => { if(p.__eq) return; p.__eq = 1; p.querySelectorAll(':scope > .panel > .tag:first-child').forEach(t => tagRO.observe(t)); eqTags(p); });
+  new MutationObserver(() => requestAnimationFrame(watchPairs)).observe(content, {childList:true, subtree:true}); watchPairs();
   document.documentElement.dataset.ready = '1';
 })();

@@ -91,7 +91,7 @@ DEMOS.linear = root => {
 DEMOS.vacuous = root => {
   const s = shell(root, Tx(937));
   s.add(btn(Tx(938), () => { S.push('r'); paint(); })); s.add(btn(Tx(939), () => { S.push('b'); paint(); })); s.add(btn(Tx(940), () => { S.pop(); paint(); })); s.add(btn(Tx(941), () => { S=[]; paint(); }));
-  s.body.innerHTML = `<div class="set" style="min-height:44px;border:1px dashed var(--line2);border-radius:999px;padding:4px 10px;display:flex;align-items:center;flex-wrap:wrap"></div><div class="vt-eval" style="margin-top:8px"></div>
+  s.body.innerHTML = `<div class="set" style="min-height:44px;border:1px dashed var(--line2);border-radius:var(--r);padding:4px 10px;display:flex;align-items:center;flex-wrap:wrap"></div><div class="vt-eval" style="margin-top:8px"></div>
     <div class="pair" style="margin-top:12px"><div class="panel"><div class="tag bad"${Tx(942)}"todo-bad"></div></div><div class="panel"><div class="tag good"${Tx(943)}"todo-good"></div></div></div>`;
   let S=['r','r'];
   function paint(){ $('.set',s.body).innerHTML = (S.length? S.map(x=>`<span class="vt-chip" style="background:${x==='r'?'#ef4444':'#3b82f6'}">${x==='r'?'R':'B'}</span>`).join('') : Tx(944)) ;

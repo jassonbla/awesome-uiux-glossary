@@ -1,19 +1,19 @@
 // ---------- c14 visual styles ----------
 DEMOS['bento-grid'] = root => {
   const s = shell(root, Tx(1115));
-  let gap=10, rad=14;
+  let gap=10, rad=0;
   const names=[Tx(1116),Tx(1117),Tx(1118),Tx(1119),Tx(1120),Tx(1121)], cols=['#6366f1','#0ea5e9','#10b981','#f59e0b','#ec4899','#64748b'];
   s.body.innerHTML = pairHTML(Tx(1122), Tx(1123), side => side==='bad'
-    ? `<div class="bg-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${names.map((n,i)=>`<div style="background:${cols[i]};height:70px;border-radius:12px;color:#fff;padding:8px;font-size:12px;font-weight:600">${n}</div>`).join('')}</div>`
+    ? `<div class="bg-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${names.map((n,i)=>`<div style="background:${cols[i]};height:70px;border-radius:var(--r);color:#fff;padding:8px;font-size:12px;font-weight:600">${n}</div>`).join('')}</div>`
     : `<div class="bg-grid" style="display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,52px);gap:10px"><div style="grid-column:1/3;grid-row:1/3;background:${cols[0]}">${names[0]}</div><div style="grid-column:3/5;grid-row:1/2;background:${cols[1]}">${names[1]}</div><div style="grid-column:3;grid-row:2/4;background:${cols[2]}">${names[2]}</div><div style="grid-column:4;grid-row:2;background:${cols[3]}">${names[3]}</div><div style="grid-column:1;grid-row:3;background:${cols[4]}">${names[4]}</div><div style="grid-column:2;grid-row:3;background:${cols[5]}">${names[5]}</div><div style="grid-column:4;grid-row:3;background:#a855f7">+</div></div>`);
   const apply = () => $$('.bg-grid', s.body).forEach(g => { g.style.gap = gap+'px'; $$('div', g).forEach(d => { d.style.borderRadius = rad+'px'; if(g.closest('[data-side=good]')){ d.style.color='#fff'; d.style.padding='8px'; d.style.fontSize='12px'; d.style.fontWeight='600'; } }); });
-  s.add(rg(Tx(1124), 0, 24, 1, 10, v => { gap=v; apply(); }, v=>v+'px')); s.add(rg(Tx(1125), 0, 28, 1, 14, v => { rad=v; apply(); }, v=>v+'px'));
+  s.add(rg(Tx(1124), 0, 24, 1, 10, v => { gap=v; apply(); }, v=>v+'px')); s.add(rg(Tx(1125), 0, 28, 1, 0, v => { rad=v; apply(); }, v=>v+'px'));
 };
 
 DEMOS.glassmorphism = root => {
   const s = shell(root, Tx(1126));
   let blur=14, alpha=0.18;
-  s.body.innerHTML = pairHTML(Tx(1127), Tx(1128), side => `<div class="v2-stage" style="height:160px"><div class="v2-blobs"><i style="left:8%;top:10%;width:90px;height:90px;background:#f472b6"></i><i style="left:55%;top:40%;width:110px;height:110px;background:#22d3ee"></i><i style="left:30%;top:55%;width:70px;height:70px;background:#fbbf24"></i><div style="position:absolute;left:0;right:0;top:34px;color:#fff;font:700 22px/1.2 var(--sans);text-align:center;opacity:.9">BACKGROUND TEXT</div></div><div class="gl v2-card" data-side="${side}" style="position:absolute;left:14%;right:14%;top:32px;bottom:20px;color:#fff;font-weight:600"${Tx(1129)}"font-weight:400;font-size:12px;opacity:.9"${Tx(1130)}`);
+  s.body.innerHTML = pairHTML(Tx(1127), Tx(1128), side => `<div class="v2-stage" style="height:176px"><div class="v2-blobs"><i style="left:8%;top:10%;width:90px;height:90px;background:#f472b6"></i><i style="left:55%;top:40%;width:110px;height:110px;background:#22d3ee"></i><i style="left:30%;top:55%;width:70px;height:70px;background:#fbbf24"></i><div style="position:absolute;left:0;right:0;top:30px;color:#fff;font:700 22px/1.2 var(--sans);text-align:center;opacity:.9">BACKGROUND TEXT</div></div><div class="gl v2-card" data-side="${side}" style="position:absolute;left:14%;right:14%;top:48px;bottom:14px;color:#fff;font-weight:600"${Tx(1129)}"font-weight:400;font-size:12px;opacity:.9"${Tx(1130)}`);
   const apply = () => $$('.gl', s.body).forEach(g => { const good = g.dataset.side==='good'; g.style.background = `rgba(255,255,255,${alpha})`; g.style.backdropFilter = good ? `blur(${blur}px) saturate(1.4)` : 'none'; g.style.webkitBackdropFilter = g.style.backdropFilter; g.style.border = good ? '1px solid rgba(255,255,255,.45)' : '1px solid transparent'; g.style.boxShadow = good ? '0 8px 24px rgba(0,0,0,.2)' : 'none'; });
   s.add(rg(Tx(1131), 0, 30, 1, 14, v => { blur=v; apply(); }, v=>v+'px')); s.add(rg(Tx(1132), 0.05, 0.6, 0.01, 0.18, v => { alpha=v; apply(); }, v=>v.toFixed(2)));
 };
@@ -42,8 +42,8 @@ DEMOS.claymorphism = root => {
 DEMOS.neobrutalism = root => {
   const s = shell(root, Tx(1144));
   let bw=3, off=5;
-  s.body.innerHTML = `<div style="background:#fef08a;border-radius:10px;padding:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="nb" style="background:#fb7185"${Tx(1145)}"nb" style="background:#fff"${Tx(1146)}"nb-card" style="background:#a5f3fc;color:#000;padding:10px 14px;font-weight:700;font-size:13px"${Tx(1147)}`;
-  const apply = () => $$('.nb,.nb-card', s.body).forEach(b => { b.style.border = `${bw}px solid #000`; b.style.boxShadow = `${off}px ${off}px 0 #000`; b.style.borderRadius='6px'; b.style.color='#000'; b.style.font='700 14px var(--sans)'; b.style.padding = b.classList.contains('nb')?'10px 18px':'10px 14px'; b.style.cursor = b.classList.contains('nb')?'pointer':'default'; b.style.transform=''; b.style.transition='transform .08s, box-shadow .08s'; });
+  s.body.innerHTML = `<div style="background:#fef08a;border-radius:var(--r);padding:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center"><button class="nb" style="background:#fb7185"${Tx(1145)}"nb" style="background:#fff"${Tx(1146)}"nb-card" style="background:#a5f3fc;color:#000;padding:10px 14px;font-weight:700;font-size:13px"${Tx(1147)}`;
+  const apply = () => $$('.nb,.nb-card', s.body).forEach(b => { b.style.border = `${bw}px solid #000`; b.style.boxShadow = `${off}px ${off}px 0 #000`; b.style.borderRadius='0'; b.style.color='#000'; b.style.font='700 14px var(--sans)'; b.style.padding = b.classList.contains('nb')?'10px 18px':'10px 14px'; b.style.cursor = b.classList.contains('nb')?'pointer':'default'; b.style.transform=''; b.style.transition='transform .08s, box-shadow .08s'; });
   $$('.nb', s.body).forEach(b => { const dn = () => { b.style.transform=`translate(${off-1}px,${off-1}px)`; b.style.boxShadow=`1px 1px 0 #000`; }; const up = () => { b.style.transform=''; b.style.boxShadow=`${off}px ${off}px 0 #000`; }; b.addEventListener('pointerdown', dn); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('keydown', e => { if(e.key===' '||e.key==='Enter') dn(); }); b.addEventListener('keyup', up); });
   s.add(rg(Tx(1148), 1, 6, 1, 3, v => { bw=v; apply(); }, v=>v+'px')); s.add(rg(Tx(1149), 0, 12, 1, 5, v => { off=v; apply(); }, v=>v+'px'));
 };
@@ -80,7 +80,10 @@ DEMOS.halftone = root => {
   const a = makeCanvas(W,Hh), b = makeCanvas(W,Hh); a.ctx.drawImage(src,0,0,W,Hh);
   s.body.innerHTML = pairHTML(Tx(1160), Tx(1161), () => '<div class="ht"></div>'); const hs = $$('.ht', s.body); hs[0].appendChild(a.c); hs[1].appendChild(b.c);
   const data = src.getContext('2d').getImageData(0,0,W,Hh).data;
-  const draw = step => { const c=b.ctx; c.fillStyle='#fff'; c.fillRect(0,0,W,Hh); c.fillStyle='#111'; for(let y=step/2;y<Hh;y+=step) for(let x=step/2;x<W;x+=step){ const i=(Math.floor(y)*W+Math.floor(x))*4; const l=(data[i]*.299+data[i+1]*.587+data[i+2]*.114)/255; const r=(1-l)*step*.72; if(r>.3){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } } };
+  const draw = step => { const c=b.ctx; c.fillStyle='#fff'; c.fillRect(0,0,W,Hh); c.fillStyle='#111';
+    // whole cells only, centered: the leftover width/height is split evenly so the grid has a symmetric inset and no dot is cut by the edge
+    const nx=Math.floor(W/step), ny=Math.floor(Hh/step), ox=(W-nx*step)/2+step/2, oy=(Hh-ny*step)/2+step/2;
+    for(let j=0;j<ny;j++) for(let k=0;k<nx;k++){ const x=ox+k*step, y=oy+j*step; const i=(Math.floor(y)*W+Math.floor(x))*4; const l=(data[i]*.299+data[i+1]*.587+data[i+2]*.114)/255; const r=Math.min((1-l)*step*.72, x, y, W-x, Hh-y); if(r>.3){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); } } };
   s.add(rg(Tx(1162), 4, 16, 1, 8, draw, v=>v+'px'));
 };
 

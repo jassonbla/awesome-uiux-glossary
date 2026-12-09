@@ -19,8 +19,8 @@ DEMOS.enhance = root => {
   s.body.innerHTML = `<div class="pair"><div><div class="tag"${Tx(455)}"pe-stack"></div></div><div><div class="tag"${Tx(456)}"gd-stack"></div></div></div><p class="small" style="margin:10px 0 0"${Tx(457)}`;
   const pe=$('.pe-stack',s.body), gd=$('.gd-stack',s.body);
   function paint(k){ const on=envs[k];
-    pe.innerHTML = layers.map((l,i)=>[l,i]).reverse().map(([l,i]) => `<div style="padding:7px 10px;margin:4px 0;border-radius:6px;border:1px solid ${on[i]?'var(--good)':'var(--line)'};background:${on[i]?'var(--good-bg)':'transparent'};opacity:${on[i]?1:.45};font-size:12.5px"><b>${l[0]}</b> · ${l[1]} ${i===0?Tx(458):''}</div>`).join('');
-    gd.innerHTML = layers.map((l,i)=>[l,i]).reverse().map(([l,i]) => `<div style="padding:7px 10px;margin:4px 0;border-radius:6px;border:1px solid ${on[i]?'var(--good)':'var(--warn)'};background:${on[i]?'var(--good-bg)':'var(--warn-bg)'};font-size:12.5px"><b>${l[0]}</b> · ${on[i]?l[1]:Tx(459)} ${i===3?Tx(460):''}</div>`).join(''); }
+    pe.innerHTML = layers.map((l,i)=>[l,i]).reverse().map(([l,i]) => `<div style="padding:7px 10px;margin:4px 0;border-radius:var(--r);border:1px solid ${on[i]?'var(--good)':'var(--line)'};background:${on[i]?'var(--good-bg)':'transparent'};opacity:${on[i]?1:.45};font-size:12.5px"><b>${l[0]}</b> · ${l[1]} ${i===0?Tx(458):''}</div>`).join('');
+    gd.innerHTML = layers.map((l,i)=>[l,i]).reverse().map(([l,i]) => `<div style="padding:7px 10px;margin:4px 0;border-radius:var(--r);border:1px solid ${on[i]?'var(--good)':'var(--warn)'};background:${on[i]?'var(--good-bg)':'var(--warn-bg)'};font-size:12.5px"><b>${l[0]}</b> · ${on[i]?l[1]:Tx(459)} ${i===3?Tx(460):''}</div>`).join(''); }
   paint('modern');
 };
 
@@ -46,10 +46,10 @@ DEMOS.localfirst = root => {
 DEMOS.offline = root => {
   const s = shell(root, Tx(478));
   let online=true; s.add(chk(Tx(479), true, v => { online=v; if(v) flush(); }));
-  s.body.innerHTML = pairHTML(Tx(480), Tx(481), () => `<div class="mini-app" style="height:150px;padding:8px"><div class="msgs"></div></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="field" placeholder="${Tx(482)}" aria-label="${Tx(483)}"><button class="btn primary"${Tx(484)}`);
+  s.body.innerHTML = pairHTML(Tx(480), Tx(481), () => `<div class="mini-app" style="height:112px;padding:8px"><div class="msgs"></div></div><div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="field" placeholder="${Tx(482)}" aria-label="${Tx(483)}"><button class="btn primary"${Tx(484)}`);
   const queues=[];
   $$('.panel', s.body).forEach(p => { const good=p.dataset.side==='good', msgs=$('.msgs',p), inp=$('input',p), b=$('button',p); const q=[];
-    const addMsg = (t, st) => { const el=h(`<div style="text-align:right;margin:4px 0"><span style="display:inline-block;background:var(--surface2);padding:4px 10px;border-radius:12px"></span> <span class="small st"></span></div>`); el.firstElementChild.textContent=t; $('.st',el).innerHTML=st; msgs.appendChild(el); return el; };
+    const addMsg = (t, st) => { const el=h(`<div style="text-align:right;margin:4px 0"><span style="display:inline-block;background:var(--surface2);padding:4px 10px;border-radius:var(--r)"></span> <span class="small st"></span></div>`); el.firstElementChild.textContent=t; $('.st',el).innerHTML=st; msgs.appendChild(el); return el; };
     const send = () => { const t=inp.value.trim()||Tx(485); inp.value='';
       if(online){ addMsg(t,Tx(486)); return; }
       if(!good){ inp.value=''; toast(p,Tx(487)); return; }
@@ -122,7 +122,7 @@ DEMOS.fsm = root => {
   const E = [['idle','loading','FETCH','M120,90 L198,90'],['loading','success','RESOLVE','M302,80 Q370,40 398,40'],['loading','error','REJECT','M302,100 Q370,150 398,150'],['error','loading','RETRY','M400,160 Q300,190 262,112'],['success','idle','RESET','M420,22 Q240,-20 82,68'],['error','idle','RESET','M440,172 Q200,230 70,112']];
   s.body.innerHTML = `<svg class="svgfig" viewBox="0 0 520 210" role="img" aria-label="${Tx(522)}"><defs><marker id="arrF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--faint)"/></marker></defs>
     ${E.map(([a,b,ev,d],i)=>{ const m=d.match(/-?[\d.]+/g).map(Number); let lx, ly; if(m.length===6){ lx=.25*m[0]+.5*m[2]+.25*m[4]; ly=.25*m[1]+.5*m[3]+.25*m[5]; } else { lx=(m[0]+m[2])/2; ly=(m[1]+m[3])/2; } return `<g class="fsm-edge" data-i="${i}"><path d="${d}" marker-end="url(#arrF)"/><text x="${lx}" y="${ly-4}" text-anchor="middle">${ev}</text></g>`; }).join('')}
-    ${Object.entries(N).map(([k,[x,y]])=>`<g class="fsm-node" data-s="${k}"><rect x="${x-50}" y="${y-20}" width="100" height="40" rx="20"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="600">${k}</text></g>`).join('')}</svg>
+    ${Object.entries(N).map(([k,[x,y]])=>`<g class="fsm-node" data-s="${k}"><rect x="${x-50}" y="${y-20}" width="100" height="40"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="600">${k}</text></g>`).join('')}</svg>
     <div class="fsm-ev"></div>
     <div class="box" style="margin:12px 0 0"><b style="font-size:13px"${Tx(523)}"row" style="margin-top:6px"><label class="chk"><input type="checkbox" data-b="isLoading"> isLoading</label><label class="chk"><input type="checkbox" data-b="isError"> isError</label><label class="chk"><input type="checkbox" data-b="isSuccess"> isSuccess</label></div><div class="readout bool"></div></div>`;
   let cur='idle'; const evBox=$('.fsm-ev',s.body);
