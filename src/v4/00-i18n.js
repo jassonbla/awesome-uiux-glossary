@@ -15,6 +15,8 @@ const STR = {
   skip: ["Skip to content","본문으로 건너뛰기","跳到正文"],
   brand: ["UI/UX Glossary <span>· learn by touching</span>","UI/UX 용어 사전 <span>· 만져 보며 이해하기</span>","UI/UX 术语词典 <span>· 动手体验，理解术语</span>"],
   qph: ["Search terms (English · Korean · Chinese)  /","용어 검색 (한국어 · English · 중국어)  /","搜索术语（中文 · English · Korean）  /"],
+  qphShort: ["Search","검색","搜索"],
+  gh: ["View on GitHub","GitHub에서 보기","在 GitHub 上查看"],
   qlabel: ["Search terms","용어 검색","搜索术语"],
   chipsl: ["Categories (mobile)","카테고리 (모바일)","类别（移动端）"],
   tocl: ["Category index","카테고리 목차","类别目录"],

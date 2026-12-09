@@ -28,7 +28,11 @@
     $('#abbrs').innerHTML = ABBRS.map(([a,b]) => `<li><b>${a}</b>${typeof b==='function' ? b() : b}</li>`).join('');
     $('#rmnote').textContent = RM ? S('rmnote') : '';
     $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+    fitPlaceholder();
   }
+  // Narrow headers: short placeholder so it is not cut off ("Search" / "검색" / "搜索")
+  const PH_NARROW = matchMedia('(max-width: 560px)');
+  function fitPlaceholder(){ if(PH_NARROW.matches) q.placeholder = S('qphShort'); }
 
   function build(){
     content.textContent = ''; toc.textContent = ''; chips.textContent = '';
@@ -74,6 +78,7 @@
   window.__setLang = l => { l = LANGS.includes(l) ? l : 'en'; if(l===LANG) return; LANG = l; try{ localStorage.setItem(LANG_KEY, l); }catch(e){} renderAll(); };
   $$('#lang button').forEach(b => b.addEventListener('click', () => window.__setLang(b.dataset.lang)));
 
+  PH_NARROW.addEventListener('change', renderAll);
   document.addEventListener('keydown', e => { if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){ e.preventDefault(); q.focus(); } if(e.key==='Escape' && document.activeElement===q){ q.value=''; q.dispatchEvent(new Event('input')); } });
 
   renderAll();

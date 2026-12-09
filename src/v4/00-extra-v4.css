@@ -23,4 +23,17 @@ html[data-lang="cn"] body{font-family:system-ui,-apple-system,"Segoe UI","PingFa
 .sources-list .sh{font-weight:700}
 .sources-list .sd{font-size:14px;color:var(--muted)}
 .sources-list .su{font-family:var(--mono);font-size:12px;color:var(--primary);overflow-wrap:anywhere}
+/* Header controls: search, EN | KO | CN toggle and GitHub link share one outer height (40px) */
+:root{--ctl-h:40px}
+.top-in{gap:8px}
+.search{height:var(--ctl-h)}
+.search input{padding:0;height:100%}
+.lang{height:var(--ctl-h);align-items:center;padding:3px}
+.lang button{align-self:stretch;min-height:0;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
+.gh-link{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--ctl-h);height:var(--ctl-h);border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--muted)}
+.gh-link:hover{color:var(--fg);border-color:var(--fg)}
+.gh-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.gh-link svg{display:block}
+/* Mobile <=430px: drop the magnifier icon so the short placeholder ("Search") fits at 390px */
+@media (max-width:430px){.search>svg{display:none}}
 </style>
