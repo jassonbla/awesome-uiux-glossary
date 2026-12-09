@@ -1,0 +1,20 @@
+{
+  "name": "awesome-uiux-glossary",
+  "version": "1.0.0",
+  "description": "UI/UX Glossary with Vercel Web Analytics",
+  "private": true,
+  "scripts": {
+    "build": "./build.sh"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "ui",
+    "ux",
+    "glossary"
+  ],
+  "author": "",
+  "license": "MIT"
+}

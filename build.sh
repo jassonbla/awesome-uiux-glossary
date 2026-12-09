@@ -23,6 +23,7 @@ G=$S/v4/gen
   cat $G/03-data.js $G/04-core.js $G/05-demos-c1.js $G/06-demos-c2c3.js $G/07-demos-c4.js $G/08-demos-c5c6.js $G/09-demos-c7c9.js $G/10-demos-c12c13.js
   cat $G/13-data-v2.js $S/v2/14-core-v2.js $G/15-demos-c14.js $G/16-demos-c15.js $G/17-demos-c16.js $G/18-demos-c17.js $G/19-demos-c18.js $G/20-demos-c19.js $G/21-demos-c20.js $G/22-demos-c21.js
   cat $S/v4/11-init.js
+  cat $S/v4/23-analytics.js
   echo '</script>'
   cat $S/base/12-tail.html
 } > index.html
