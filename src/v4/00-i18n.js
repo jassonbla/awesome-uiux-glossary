@@ -23,6 +23,7 @@ const STR = {
   tocl: ["Category index","카테고리 목차","类别目录"],
   tochead: ["Categories","카테고리","类别"],
   langl: ["Language","언어","语言"],
+  lmb: ["Language: English","언어: 한국어","语言：中文"],
   h1: ["To ask for what you want,<br>you first need the word for it","원하는 걸 말하려면,<br>먼저 그 단어를 알아야 한다","想开口要什么，<br>先得知道它叫什么"],
   lead: ["A glossary of the specialist terms used in UI (User Interface) and UX (User Experience) work, explained less by definition than by <b>hands-on demos</b> and <b>diagrams</b>. In most demos the left side is the bad example and the right side is the good one.","UI(User Interface, 사용자 인터페이스)·UX(User Experience, 사용자 경험) 분야에서 쓰는 전문 용어를, 정의보다 <b>직접 만져 보는 데모</b>와 <b>다이어그램</b>으로 정리했습니다. 대부분의 데모는 왼쪽이 나쁜 예, 오른쪽이 좋은 예입니다.","一部 UI（User Interface，用户界面）与 UX（User Experience，用户体验）专业术语词典，与其说是用定义，不如说是通过<b>亲手操作的演示</b>和<b>示意图</b>来讲解。大多数演示左边是坏的例子，右边是好的例子。"],
   abbrh: ["Abbreviations used here","이 문서에 나오는 약어","本页用到的缩写"],

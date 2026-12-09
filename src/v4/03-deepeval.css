@@ -219,7 +219,12 @@ footer.foot{font-size:.8125rem}
 .ac-alt.mono{font-family:var(--mono)}
 .ac-o mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;border-radius:0;padding:0}
 .ac-empty{margin:0;padding:12px;color:var(--muted);font-size:.875rem}
-.sov{position:fixed;left:0;top:0;width:100%;height:100%;z-index:80;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);overscroll-behavior:contain}
+/* overlay backdrop: always covers the whole screen (large + extra bottom bleed); never moved by visualViewport.
+   The inner sheet tracks the visual viewport (top = offsetTop, height = visualViewport.height) so the input row stays at the visible top when iOS shifts the layout viewport */
+.sov{position:fixed;top:0;left:0;right:0;width:auto;height:100vh;height:100lvh;z-index:80;background:var(--bg);color:var(--fg);overscroll-behavior:none;touch-action:none}
+.sov[hidden]{display:none}
+.sov::after{content:"";position:absolute;left:0;right:0;top:100%;height:40vh;background:var(--bg);pointer-events:none}
+.sov-sheet{position:absolute;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;touch-action:auto}
 .sov-bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--bg)}
 .sov-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding:0 10px;border:1px solid var(--ctl-border);border-radius:0;color:var(--muted)}
 .sov-field:focus-within{border-color:var(--fg)}
@@ -229,14 +234,34 @@ footer.foot{font-size:.8125rem}
 .sov-close:hover{background:var(--surface)}
 .sov-close:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .sov-hint{flex:none;margin:0;padding:16px max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left));color:var(--muted);font-size:.875rem}
-.sov > .ac-list{flex:1;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
-.sov .ac-o{min-height:56px;padding:8px max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left))}
-.sov .ac-n{font-size:1rem}
-.sov .ac-c{font-size:.8125rem}
-.sov > .ac-empty{padding:16px max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+.sov-sheet > .ac-list{flex:1;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+.sov-sheet .ac-o{min-height:56px;padding:8px max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left))}
+.sov-sheet .ac-n{font-size:1rem}
+.sov-sheet .ac-c{font-size:.8125rem}
+.sov-sheet > .ac-empty{padding:16px max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+.sov > .ac-list,.sov-sheet > .ac-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 html.sov-open,html.sov-open body{overflow:hidden;overscroll-behavior:none}
+html.sov-open body{position:fixed;left:0;right:0;width:100%}
 @keyframes tflash{from{background:var(--surface2);box-shadow:0 0 0 6px var(--surface2)}to{background:transparent;box-shadow:0 0 0 6px transparent}}
 .term.flash > h3{animation:tflash 1.6s ease-out}
 .term h3[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.term.flash > h3{animation:none;background:var(--surface2);box-shadow:0 0 0 6px var(--surface2)}}
+/* --- icon mode: single language button + menu instead of the EN|KO|CN group --- */
+.lm{display:none;position:relative;flex:none}
+.lm-btn{display:inline-flex;align-items:center;justify-content:center;width:var(--ctl-h);height:var(--ctl-h);padding:0;border:1px solid var(--ctl-border);border-radius:0;background:var(--bg);color:var(--fg);font:inherit;font-size:.875rem;font-weight:600;letter-spacing:.02em;cursor:pointer}
+.lm-btn:hover{background:var(--surface)}
+.lm-btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.lm-menu{position:absolute;top:calc(100% + 4px);right:0;z-index:70;min-width:10.5rem;background:var(--bg);border:1px solid var(--ctl-border);border-radius:0;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.lm-menu[hidden]{display:none}
+.lm-item{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0 12px 0 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--fg);font:inherit;font-size:1rem;text-align:left;cursor:pointer}
+.lm-item:last-child{border-bottom:0}
+.lm-item:hover,.lm-item:focus-visible{background:var(--surface)}
+.lm-item:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.lm-ck{flex:none;visibility:hidden}
+.lm-item[aria-checked=true] .lm-ck{visibility:visible}
+.lm-item[aria-checked=true] .lm-n{font-weight:600}
+@media (max-width:560px),(pointer:coarse) and (max-width:980px){
+  .lm{display:block}
+  #lang{display:none}
+}
 </style>

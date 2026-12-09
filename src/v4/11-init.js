@@ -41,6 +41,8 @@
     $('#abbrs').innerHTML = ABBRS.map(([a,b]) => `<li><b>${a}</b><span class="ax">${typeof b==='function' ? b() : b}</span></li>`).join('');
     $('#rmnote').textContent = RM ? S('rmnote') : '';
     $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+    { const lb = $('#lmbtn'), lm = $('#lmmenu'); if(lb){ lb.textContent = LANG.toUpperCase(); lb.setAttribute('aria-label', S('lmb')); }
+      if(lm) $$('.lm-item', lm).forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang===LANG))); }
     fitPlaceholder();
   }
   // Narrow headers: short placeholder so it is not cut off ("Search" / "검색" / "搜索")
@@ -206,22 +208,32 @@
 
   // phones / narrow touch: icon button -> full-screen overlay
   const MQ_ICON = matchMedia('(max-width:560px), (pointer:coarse) and (max-width:980px)');
-  const sov = $('#sov'), sq = $('#sq'), qbtn = $('#qbtn'), sclose = $('#sclose'), shint = $('#shint'), slist = $('#sq-list'), sempty = $('#sempty'), sstat = $('#sstat');
+  const sov = $('#sov'), sheet = $('#sovsheet'), sq = $('#sq'), qbtn = $('#qbtn'), sclose = $('#sclose'), shint = $('#shint'), slist = $('#sq-list'), sempty = $('#sempty'), sstat = $('#sstat');
   const INERT = ['#hdr', '.layout', 'footer.foot', '#totop'];
   let sovOpen = false, sovPushed = false, backPending = false;
   const ov = makeAC({input: sq, list: slist, status: m => { sstat.textContent = m; },
     show: (has, n) => { shint.hidden = has; slist.hidden = n === 0; sempty.hidden = !(has && n === 0); },
     pick: t => closeSov({pick: t}) });
-  const fitSov = () => { const vv = window.visualViewport; if(!vv || !sovOpen) return; sov.style.top = vv.offsetTop + 'px'; sov.style.height = vv.height + 'px'; };
+  // the backdrop (.sov) is never moved or resized; only the inner sheet follows the visual viewport, so the input row stays at the visible top
+  let fitQueued = false;
+  const fitSov = () => { const vv = window.visualViewport; if(!vv || !sovOpen) return;
+    const top = Math.max(0, vv.offsetTop), h = vv.height;
+    sheet.style.transform = top ? `translateY(${top}px)` : '';
+    sheet.style.height = Math.max(120, Math.round(h)) + 'px'; };
+  const queueFit = () => { if(fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitSov(); }); };
+  // body scroll lock: position:fixed on body (overflow:hidden alone is unreliable on iOS); scrollY saved and restored
+  let lockY = 0;
+  const lockBody = () => { lockY = scrollY; document.body.style.top = -lockY + 'px'; };
+  const unlockBody = (restore) => { document.body.style.top = ''; if(restore) scrollTo({top: lockY, behavior:'instant'}); };
   function openSov(fromPop){
     if(sovOpen) return; sovOpen = true;
-    sov.hidden = false; root.classList.add('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = true; });
+    lockBody(); sov.hidden = false; sov.setAttribute('aria-hidden', 'false'); root.classList.add('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = true; });
     sq.value = ''; ov.render(); fitSov(); sq.focus();  // focus inside the tap handler so iOS raises the keyboard
     if(!fromPop){ try{ history.pushState({sov:1}, '', location.href); sovPushed = true; }catch(err){ sovPushed = false; } } else sovPushed = true;
   }
   function closeSov(opt){ opt = opt || {};
     if(!sovOpen) return; sovOpen = false;
-    sov.hidden = true; sov.style.top = sov.style.height = ''; root.classList.remove('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = false; });
+    sov.hidden = true; sov.setAttribute('aria-hidden', 'true'); sheet.style.transform = sheet.style.height = ''; root.classList.remove('sov-open'); unlockBody(true); INERT.forEach(s => { const e = $(s); if(e) e.inert = false; });
     sq.blur(); sq.value = '';
     const wasPushed = sovPushed; sovPushed = false;
     if(opt.pick){ goTerm(opt.pick, wasPushed); return; }  // replace the overlay's history entry with the term's hash: no junk entry left behind
@@ -238,7 +250,38 @@
     if(sovOpen) closeSov({fromPop:true});
     else if(e.state && e.state.sov && MQ_ICON.matches) openSov(true); });
   MQ_ICON.addEventListener('change', () => { if(sovOpen) closeSov(); });
-  if(window.visualViewport){ visualViewport.addEventListener('resize', fitSov); visualViewport.addEventListener('scroll', fitSov); }
+  if(window.visualViewport){ visualViewport.addEventListener('resize', queueFit); visualViewport.addEventListener('scroll', queueFit); }
+  addEventListener('resize', queueFit); addEventListener('orientationchange', () => setTimeout(queueFit, 250));
+  // iOS: the keyboard animates in after focus; re-fit a few times so a missed viewport event cannot leave the sheet short
+  sq.addEventListener('focus', () => { [50, 300, 600].forEach(t => setTimeout(fitSov, t)); });
+  sq.addEventListener('blur', () => { [50, 300, 600].forEach(t => setTimeout(fitSov, t)); });
+  // touch on the backdrop / non-scrollable parts must not scroll the page behind
+  sov.addEventListener('touchmove', e => { if(!e.target.closest('.ac-list') && e.cancelable) e.preventDefault(); }, {passive:false});
+
+
+  // ---------- icon mode: single language button with a menu (menu button pattern) ----------
+  const lmbtn = $('#lmbtn'), lmmenu = $('#lmmenu');
+  let lmOpen = false;
+  const lmItems = () => $$('.lm-item', lmmenu);
+  function openLm(focusIdx){ if(lmOpen) return; lmOpen = true; lmmenu.hidden = false; lmbtn.setAttribute('aria-expanded', 'true');
+    if(focusIdx != null){ const it = lmItems(); it[Math.max(0, Math.min(it.length-1, focusIdx))].focus(); } }
+  function closeLm(refocus){ if(!lmOpen) return; lmOpen = false; lmmenu.hidden = true; lmbtn.setAttribute('aria-expanded', 'false'); if(refocus) lmbtn.focus({preventScroll:true}); }
+  lmbtn.addEventListener('click', () => { if(lmOpen) closeLm(false); else openLm(null); });
+  lmbtn.addEventListener('keydown', e => {
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); const it = lmItems(); const cur = it.findIndex(b => b.dataset.lang===LANG);
+      openLm(e.key === 'ArrowDown' ? cur : (cur < 0 ? it.length-1 : cur)); } });
+  lmmenu.addEventListener('keydown', e => { const it = lmItems(), i = it.indexOf(document.activeElement);
+    if(e.key === 'ArrowDown'){ e.preventDefault(); it[(i+1) % it.length].focus(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); it[(i-1+it.length) % it.length].focus(); }
+    else if(e.key === 'Home'){ e.preventDefault(); it[0].focus(); }
+    else if(e.key === 'End'){ e.preventDefault(); it[it.length-1].focus(); }
+    else if(e.key === 'Escape'){ e.preventDefault(); closeLm(true); }
+    else if((e.key === 'Enter' || e.key === ' ') && i >= 0){ e.preventDefault(); closeLm(true); window.__setLang(it[i].dataset.lang); }
+    else if(e.key === 'Tab'){ closeLm(false); } });
+  lmbtn.addEventListener('keydown', e => { if(e.key === 'Escape' && lmOpen){ e.preventDefault(); closeLm(true); } });
+  lmmenu.addEventListener('click', e => { const b = e.target.closest('.lm-item'); if(!b) return; closeLm(true); window.__setLang(b.dataset.lang); });
+  document.addEventListener('pointerdown', e => { if(lmOpen && !e.target.closest('#lm')) closeLm(false); }, true);
+  addEventListener('scroll', () => { if(lmOpen) closeLm(false); }, {passive:true});
 
   // scroll restoration: remember the top term (not the pixel offset, which changes as demos mount)
   const SKEY = 'uiux-glossary-pos';
