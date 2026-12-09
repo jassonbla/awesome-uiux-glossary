@@ -11,7 +11,6 @@
 html[data-lang="cn"] body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",Roboto,"Helvetica Neue",Arial,sans-serif}
 /* mobile: keep brand + 3-way toggle on one row */
 @media (max-width:560px){.lang button{padding:3px 7px;min-width:30px}}
-@media (max-width:400px){.brand span{display:none}}
 /* Sources section (very bottom) */
 .sources{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
 .sources h2{font-size:1.25rem;margin:0 0 6px}

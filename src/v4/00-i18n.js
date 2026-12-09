@@ -13,7 +13,7 @@ const nTerms = n => LANG==='ko' ? n+'개' : LANG==='cn' ? n+' 个术语' : n+(n=
 const STR = {
   title: ["UI/UX Glossary: learn by touching","UI/UX 용어 사전: 만져 보며 이해하기","UI/UX 术语词典：动手体验，理解术语"],
   skip: ["Skip to content","본문으로 건너뛰기","跳到正文"],
-  brand: ["UI/UX Glossary <span>· learn by touching</span>","UI/UX 용어 사전 <span>· 만져 보며 이해하기</span>","UI/UX 术语词典 <span>· 动手体验，理解术语</span>"],
+  brand: ["UI/UX Glossary","UI/UX 용어 사전","UI/UX 术语词典"],
   qph: ["Search terms (English · Korean · Chinese)  /","용어 검색 (한국어 · English · 중국어)  /","搜索术语（中文 · English · Korean）  /"],
   qphShort: ["Search","검색","搜索"],
   gh: ["View on GitHub","GitHub에서 보기","在 GitHub 上查看"],

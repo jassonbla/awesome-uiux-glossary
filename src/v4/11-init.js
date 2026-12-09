@@ -42,7 +42,7 @@
     document.title = S('title');
     $$('[data-i18n]').forEach(e => { e.innerHTML = S(e.dataset.i18n); });
     $$('[data-i18n-attr]').forEach(e => e.dataset.i18nAttr.split(';').forEach(p => { const [a,k] = p.split(':'); e.setAttribute(a, S(k)); }));
-    $('#abbrs').innerHTML = ABBRS.map(([a,b]) => `<li><b>${a}</b>${typeof b==='function' ? b() : b}</li>`).join('');
+    $('#abbrs').innerHTML = ABBRS.map(([a,b]) => `<li><b>${a}</b><span class="ax">${typeof b==='function' ? b() : b}</span></li>`).join('');
     $('#rmnote').textContent = RM ? S('rmnote') : '';
     $$('#lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
     fitPlaceholder();

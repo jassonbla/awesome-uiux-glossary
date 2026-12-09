@@ -15,8 +15,8 @@ html{scroll-padding-top:calc(var(--hdr-h) + var(--sp))}
 .brand > .b-full,.brand > .b-short{color:inherit;font-weight:inherit}
 .brand > .b-full{display:inline}
 .brand > .b-short{display:none}
-/* <=420px: short brand so the search field keeps room for its placeholder down to 320px */
-@media (max-width:420px){.brand > .b-full{display:none}.brand > .b-short{display:inline}}
+/* <=369px: short "UI/UX" brand so the search field keeps room for its placeholder down to 320px (was <=420px while the brand carried a tagline) */
+@media (max-width:369px){.brand > .b-full{display:none}.brand > .b-short{display:inline}}
 .brand:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .top-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0}
 .search-wrap{display:flex;flex:1;min-width:0;max-width:440px}

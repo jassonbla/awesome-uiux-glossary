@@ -29,5 +29,21 @@ fixes2=[
  (408,'cn','report.pdf','报告.pdf'),
 ]
 for i,l,a_,b_ in fixes2: rep(i,l,a_,b_)
+
+# Abbreviations box: keep only the full name, drop the "· explanation" asides (EN, KO, CN).
+# Set as exact values so re-running is idempotent.
+abbr = {
+  10:  ["First, Last, Invert, Play", "First, Last, Invert, Play", "First, Last, Invert, Play"],
+  11:  ["OK Lightness·Chroma·Hue", "OK Lightness·Chroma·Hue", "OK Lightness·Chroma·Hue"],
+  13:  ["Right-to-Left", "Right-to-Left", "Right-to-Left"],
+  953: ["Scalable Vector Graphics", "Scalable Vector Graphics", "Scalable Vector Graphics"],
+  954: ["Red·Green·Blue", "Red·Green·Blue", "Red·Green·Blue"],
+  955: ["Call To Action", "Call To Action", "Call To Action"],
+  956: ["Floating Action Button", "Floating Action Button", "Floating Action Button"],
+  957: ["Accessible Rich Internet Applications", "Accessible Rich Internet Applications", "Accessible Rich Internet Applications"],
+}
+for i, v in abbr.items():
+    d[i] = list(v)
 open(p,'w',encoding='utf8').write('const I18N='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
 print('gloss fixes done; misses:',log)
+print('abbreviation asides removed')
