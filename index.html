@@ -88,8 +88,6 @@ section.cat h2{font-size:1.5rem;letter-spacing:-.02em;margin:0;line-height:1.3}
 section.cat .cat-desc{color:var(--muted);font-size:0.9062rem;margin:8px 0 0}
 .term{padding:28px 0 30px;border-bottom:1px solid var(--line)}
 .term h3{font-size:1.25rem;margin:0;letter-spacing:-.015em;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
-.term h3 a.anchor{text-decoration:none;color:var(--faint);font-weight:400;font-size:0.9375rem;opacity:0}
-.term:hover h3 a.anchor,.term h3 a.anchor:focus{opacity:1}
 .orig{font-size:0.875rem;font-weight:500;color:var(--muted);letter-spacing:0}
 .orig .zh{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",var(--sans)}
 .badge{display:inline-block;font-size:0.7188rem;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:0 8px;color:var(--muted);line-height:20px;vertical-align:middle}
@@ -578,7 +576,6 @@ main{padding:32px 0 64px}
 section.cat > header{padding-bottom:8px}
 section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .term{padding:32px 0}
-.term h3 a.anchor{font-size:1rem}
 .badge{font-size:.75rem}
 .desc{max-width:68ch;margin:8px 0}
 .ex{max-width:68ch;font-size:.875rem}
@@ -589,13 +586,6 @@ section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .chk{font-size:.875rem}
 .field{font-size:.875rem}
 
-/* --- deep-link anchor: visible on touch/keyboard; hover-reveal only with a fine hovering pointer --- */
-.term h3 a.anchor{color:var(--muted);opacity:1;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;margin:-6px 0;border-radius:8px}
-.term h3 a.anchor:hover{color:var(--fg);background:var(--surface)}
-@media (hover:hover) and (pointer:fine){
-  .term h3 a.anchor{opacity:0}
-  .term:hover h3 a.anchor,.term h3 a.anchor:focus-visible{opacity:1}
-}
 
 /* --- shared demo controls: three height tiers 32 (sm) / 40 (md) / 44 (touch) --- */
 .btn{min-height:40px;padding:0 12px;font-size:.875rem;border-color:var(--ctl-border);transition:transform .08s ease-out,background-color .12s,border-color .12s,color .12s}
@@ -753,8 +743,6 @@ section.cat > header{border-bottom:1px solid var(--line)}
 section.cat h2{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
 section.cat .cat-desc{font-size:.8125rem}
 .term h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
-.term h3 a.anchor{border-radius:0;font-size:.875rem}
-.term h3 a.anchor:hover{background:var(--surface)}
 .orig{font-size:.8125rem;font-weight:400}
 .desc{font-size:.9375rem;line-height:1.7}
 .ex{font-size:.8125rem}
@@ -825,14 +813,27 @@ footer.foot{font-size:.8125rem}
 /* sidebar text starts on the sidebar column's edge (the 12px inset was the drift) */
 .toc-h{padding-left:var(--toc-pad)}
 .toc li a{padding-left:var(--toc-pad)}
-/* --- term heading anchor: right after the title text, 0.35em gap, muted; 32x32 target kept (hit area extends via ::after) --- */
-.term h3{column-gap:.35em}
-.term h3 a.anchor{position:relative;min-width:0;padding:0;justify-content:flex-start;margin:-6px 0}
-.term h3 a.anchor::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,32px);height:max(100%,32px);transform:translate(-50%,-50%)}
+/* --- heading anchor: the heading text itself is the link; a muted link icon appears after it on hover / focus-visible (always faint on touch) --- */
+/* the h3 is a flex row, so the link is a blockified flex item sized to its text; 2px vertical padding (-2px margin) makes the target >=24px tall without moving the layout */
+.term h3 a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
+.term h3 a.anchor:hover{background:none;text-decoration:none}
+.term h3 .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
+@media (hover:hover) and (pointer:fine){
+  .term h3 a.anchor:hover .anchor-ico{opacity:1}
+}
+.term h3 a.anchor:focus-visible .anchor-ico{opacity:1}
+@media (hover:none){
+  .term h3 .anchor-ico{opacity:.45}
+}
+/* link-copied toast */
+.copy-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 12px;background:var(--fg);color:var(--bg);font-size:.8125rem;line-height:1.3;border:1px solid var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.copy-toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){ .copy-toast{transition:none} }
 /* --- one shared measure for text blocks in terms and category intros (fixed rem, not ch per font size) --- */
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
 .nowrap{white-space:nowrap}
+.term h3 .anchor-tail{white-space:nowrap}
 </style></head>
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
@@ -937,7 +938,7 @@ const STR = {
   foot2: ["Numeric thresholds (a 44pt touch target, the 100 ms and 1 s response limits) are widely used guidelines and rules of thumb, not absolute rules.","숫자 기준(예: 44pt 터치 영역, 100ms·1초 응답 한계)은 널리 쓰이는 가이드라인·경험칙이며 절대 규칙이 아닙니다.","数字阈值（例如 44pt 的触摸目标、100 ms 和 1 s 的响应界限）是广泛使用的指南和经验法则，并非绝对规则。"],
   demoerr: ["Couldn’t load this demo.","데모를 불러오지 못했습니다.","无法加载此演示。"],
   demow: ["demo","데모","演示"],
-  linkw: ["link","링크","链接"],
+  copied: ["Link copied","링크 복사됨","链接已复制"],
   qclear: ["Clear search","검색어 지우기","清除搜索"],
   qtry: ["Try:","이렇게 찾아 보세요:","试试："],
   totop: ["Back to top","맨 위로","回到顶部"],
@@ -3399,7 +3400,7 @@ DEMOS['swipe-actions'] = root => {
       const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-        const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span><a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
+        const art = h(`<article class="term" id="t-${t.id}"><h3><a class="anchor" href="#t-${t.id}">${(()=>{const m=nm.match(/^(.*?)(\S+)$/s); return m[1]+'<span class="anchor-tail">'+m[2]+'<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>'})()}</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
         art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });
@@ -3429,6 +3430,22 @@ DEMOS['swipe-actions'] = root => {
     const el = id && document.getElementById(id); if(!el || !content.contains(el) || el.classList.contains('hidden')) return false;
     prime(el); settle(el, null); return true; }  // null = follow the live header height
   addEventListener('hashchange', goHash);
+
+  // heading link: update the hash without jumping, copy the full URL, show a brief localized toast (only if the copy succeeded)
+  const live = h('<div class="copy-toast" role="status" aria-live="polite"></div>'); document.body.appendChild(live);
+  let toastT = 0;
+  const showToast = msg => { live.textContent = msg; live.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => { live.classList.remove('show'); }, 1800); };
+  content.addEventListener('click', e => {
+    const a = e.target.closest('a.anchor'); if(!a || !content.contains(a)) return;
+    if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // let modified clicks open in a new tab etc.
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const url = location.href.split('#')[0] + '#' + id;
+    try{ history.replaceState(history.state, '', '#' + id); }catch(err){}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(() => showToast(S('copied')), () => {});
+    }
+  });
 
   // highlight matches inside the visible hits (restored before every new query)
   const MARKED = new Map();

@@ -65,7 +65,6 @@ main{padding:32px 0 64px}
 section.cat > header{padding-bottom:8px}
 section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .term{padding:32px 0}
-.term h3 a.anchor{font-size:1rem}
 .badge{font-size:.75rem}
 .desc{max-width:68ch;margin:8px 0}
 .ex{max-width:68ch;font-size:.875rem}
@@ -76,13 +75,6 @@ section.cat .cat-desc{font-size:.875rem;max-width:68ch}
 .chk{font-size:.875rem}
 .field{font-size:.875rem}
 
-/* --- deep-link anchor: visible on touch/keyboard; hover-reveal only with a fine hovering pointer --- */
-.term h3 a.anchor{color:var(--muted);opacity:1;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;margin:-6px 0;border-radius:8px}
-.term h3 a.anchor:hover{color:var(--fg);background:var(--surface)}
-@media (hover:hover) and (pointer:fine){
-  .term h3 a.anchor{opacity:0}
-  .term:hover h3 a.anchor,.term h3 a.anchor:focus-visible{opacity:1}
-}
 
 /* --- shared demo controls: three height tiers 32 (sm) / 40 (md) / 44 (touch) --- */
 .btn{min-height:40px;padding:0 12px;font-size:.875rem;border-color:var(--ctl-border);transition:transform .08s ease-out,background-color .12s,border-color .12s,color .12s}

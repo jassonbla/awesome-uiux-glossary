@@ -59,7 +59,7 @@
       const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-        const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span><a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
+        const art = h(`<article class="term" id="t-${t.id}"><h3><a class="anchor" href="#t-${t.id}">${(()=>{const m=nm.match(/^(.*?)(\S+)$/s); return m[1]+'<span class="anchor-tail">'+m[2]+'<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>'})()}</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
         art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });
@@ -89,6 +89,22 @@
     const el = id && document.getElementById(id); if(!el || !content.contains(el) || el.classList.contains('hidden')) return false;
     prime(el); settle(el, null); return true; }  // null = follow the live header height
   addEventListener('hashchange', goHash);
+
+  // heading link: update the hash without jumping, copy the full URL, show a brief localized toast (only if the copy succeeded)
+  const live = h('<div class="copy-toast" role="status" aria-live="polite"></div>'); document.body.appendChild(live);
+  let toastT = 0;
+  const showToast = msg => { live.textContent = msg; live.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => { live.classList.remove('show'); }, 1800); };
+  content.addEventListener('click', e => {
+    const a = e.target.closest('a.anchor'); if(!a || !content.contains(a)) return;
+    if(e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // let modified clicks open in a new tab etc.
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const url = location.href.split('#')[0] + '#' + id;
+    try{ history.replaceState(history.state, '', '#' + id); }catch(err){}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(() => showToast(S('copied')), () => {});
+    }
+  });
 
   // highlight matches inside the visible hits (restored before every new query)
   const MARKED = new Map();

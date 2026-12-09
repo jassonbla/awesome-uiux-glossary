@@ -90,8 +90,6 @@ section.cat > header{border-bottom:1px solid var(--line)}
 section.cat h2{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
 section.cat .cat-desc{font-size:.8125rem}
 .term h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
-.term h3 a.anchor{border-radius:0;font-size:.875rem}
-.term h3 a.anchor:hover{background:var(--surface)}
 .orig{font-size:.8125rem;font-weight:400}
 .desc{font-size:.9375rem;line-height:1.7}
 .ex{font-size:.8125rem}
@@ -162,12 +160,25 @@ footer.foot{font-size:.8125rem}
 /* sidebar text starts on the sidebar column's edge (the 12px inset was the drift) */
 .toc-h{padding-left:var(--toc-pad)}
 .toc li a{padding-left:var(--toc-pad)}
-/* --- term heading anchor: right after the title text, 0.35em gap, muted; 32x32 target kept (hit area extends via ::after) --- */
-.term h3{column-gap:.35em}
-.term h3 a.anchor{position:relative;min-width:0;padding:0;justify-content:flex-start;margin:-6px 0}
-.term h3 a.anchor::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,32px);height:max(100%,32px);transform:translate(-50%,-50%)}
+/* --- heading anchor: the heading text itself is the link; a muted link icon appears after it on hover / focus-visible (always faint on touch) --- */
+/* the h3 is a flex row, so the link is a blockified flex item sized to its text; 2px vertical padding (-2px margin) makes the target >=24px tall without moving the layout */
+.term h3 a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
+.term h3 a.anchor:hover{background:none;text-decoration:none}
+.term h3 .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
+@media (hover:hover) and (pointer:fine){
+  .term h3 a.anchor:hover .anchor-ico{opacity:1}
+}
+.term h3 a.anchor:focus-visible .anchor-ico{opacity:1}
+@media (hover:none){
+  .term h3 .anchor-ico{opacity:.45}
+}
+/* link-copied toast */
+.copy-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 12px;background:var(--fg);color:var(--bg);font-size:.8125rem;line-height:1.3;border:1px solid var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.copy-toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){ .copy-toast{transition:none} }
 /* --- one shared measure for text blocks in terms and category intros (fixed rem, not ch per font size) --- */
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
 .nowrap{white-space:nowrap}
+.term h3 .anchor-tail{white-space:nowrap}
 </style>

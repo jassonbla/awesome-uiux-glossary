@@ -34,7 +34,7 @@ const STR = {
   foot2: ["Numeric thresholds (a 44pt touch target, the 100 ms and 1 s response limits) are widely used guidelines and rules of thumb, not absolute rules.","숫자 기준(예: 44pt 터치 영역, 100ms·1초 응답 한계)은 널리 쓰이는 가이드라인·경험칙이며 절대 규칙이 아닙니다.","数字阈值（例如 44pt 的触摸目标、100 ms 和 1 s 的响应界限）是广泛使用的指南和经验法则，并非绝对规则。"],
   demoerr: ["Couldn’t load this demo.","데모를 불러오지 못했습니다.","无法加载此演示。"],
   demow: ["demo","데모","演示"],
-  linkw: ["link","링크","链接"],
+  copied: ["Link copied","링크 복사됨","链接已复制"],
   qclear: ["Clear search","검색어 지우기","清除搜索"],
   qtry: ["Try:","이렇게 찾아 보세요:","试试："],
   totop: ["Back to top","맨 위로","回到顶部"],
