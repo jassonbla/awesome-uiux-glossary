@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate README.md: the full English glossary, built from the site's own EN data.
+"""Generate README.md: a specimen-wall hero, the 21 categories and one <details> list of all terms (English),
+built from the site's own EN data. The wall image lives in assets/readme/.
 
 Sources (the same files build.sh concatenates into index.html):
   src/v3/gen/03-data.js      categories c1-c13 and their terms
   src/v3/gen/13-data-v2.js   categories c14-c21 and their terms
   src/v3/gen/i18n-dict.js    translation dictionary; index 0 of each entry is English
 
-Definitions are copied verbatim. The "In the UI" examples are intentionally left out of the README. Inline HTML in the data
-(<code>, <em>, <kbd>) is valid Markdown and is kept as is. Requires node.
+Term names are HTML-escaped for the raw-HTML blocks. Requires node.
 """
 import json
 import os
@@ -34,13 +34,6 @@ process.stdout.write(JSON.stringify(out));
 """
 
 
-def gh_slug(text):
-    """GitHub heading anchor: lowercase, drop punctuation, spaces to hyphens."""
-    text = re.sub(r"<[^>]+>", "", text).strip().lower()
-    text = re.sub(r"[^\w\- ]", "", text)
-    return text.replace(" ", "-")
-
-
 def main():
     data = json.loads(subprocess.run(["node", "-e", DUMP_JS, ROOT], check=True,
                                      capture_output=True, text=True).stdout)
@@ -50,60 +43,64 @@ def main():
     assert len(terms) == 152, len(terms)
     assert sum(len(v) for v in by_cat.values()) == len(terms), "term with unknown category"
 
-    used = {}
-
-    def anchor(heading):
-        s = gh_slug(heading)
-        n = used.get(s, 0)
-        used[s] = n + 1
-        return s if n == 0 else f"{s}-{n}"
-
-    # GitHub assigns anchors to every heading in document order.
-    cat_anchor = {c["id"]: anchor(c["en"]) for c in cats}
+    def esc(text):
+        """Escape text used inside the README's raw HTML (tables, <details>)."""
+        import html
+        return html.escape(re.sub(r"<[^>]+>", "", text).strip(), quote=True)
 
     L = []
     L.append("# awesome-uiux-glossary")
     L.append("")
-    L.append("An interactive, self-contained, single-file HTML glossary of 152 UI/UX and interaction "
-             "terms across 21 categories, each with a live demo.")
+    L.append(f"{len(terms)} terms. {len(cats)} categories. A live demo for every one.")
     L.append("")
-    L.append(f"Live: [{LIVE}]({LIVE})")
+    L.append(f"**[Open the live glossary →]({LIVE})**")
     L.append("")
-    L.append("## Contents")
+    L.append(f'<a href="{LIVE}"><img src="./assets/readme/wall.png" width="100%" '
+             f'alt="A wall of 24 demos from the glossary: coyote time, frame pacing, finite-state machines, '
+             f'bento grids, glassmorphism, gradients, halftone, liquid glass and more."></a>')
     L.append("")
-    anchor("Contents")
-    for i, c in enumerate(cats, 1):
-        n = len(by_cat[c["id"]])
-        L.append(f"{i}. [{c['en']}](#{cat_anchor[c['id']]}) ({n} {'term' if n == 1 else 'terms'})")
+    L.append("## Categories")
     L.append("")
-
-    for c in cats:
-        L.append(f"## {c['en']}")
-        L.append("")
-        if c["desc"]:
-            L.append(c["desc"])
-            L.append("")
-        for t in by_cat[c["id"]]:
-            L.append(f"### {t['en']}")
-            L.append("")
-            L.append(t["desc"])
-            L.append("")
-
+    # Two columns, filled top to bottom: 01-11 on the left, 12-21 on the right.
+    per = -(-len(cats) // 2)
+    cols = [cats[:per], cats[per:]]
+    L.append("<table>")
+    L.append("<tr>")
+    for col in cols:
+        L.append('<td valign="top">')
+        rows = []
+        for c in col:
+            i = cats.index(c) + 1
+            n = len(by_cat[c["id"]])
+            rows.append(f'<code>{i:02d}</code>&ensp;<a href="{LIVE}/#{c["id"]}">{esc(c["en"])}</a>&ensp;<code>{n}</code>')
+        L.append("<br>\n".join(rows))
+        L.append("</td>")
+    L.append("</tr>")
+    L.append("</table>")
+    L.append("")
+    L.append("<details>")
+    L.append(f"<summary><b>All {len(terms)} terms</b>, A to Z</summary>")
+    L.append("")
+    import unicodedata
+    def sort_key(t):
+        name = re.sub(r"<[^>]+>", "", t["en"]).strip().lower()
+        return unicodedata.normalize("NFKD", name)
+    for t in sorted(terms, key=sort_key):
+        L.append(f'- [{esc(t["en"])}]({LIVE}/#t-{t["id"]})')
+    L.append("")
+    L.append("</details>")
+    L.append("")
     L.append("## Credits")
     L.append("")
-    L.append("The term lists come from these posts on X:")
-    L.append("")
-    L.append("- [@JaceSpidoodle](https://x.com/JaceSpidoodle/status/2129396769113112592): Chinese term list")
-    L.append("- [@poteto](https://x.com/poteto/status/2128224903812006072): \"learn new words\" list")
-    L.append("- [@ethan11O1](https://x.com/ethan11o1/status/2130059780110631015): \"85 Vibe Coding terms\"")
-    L.append("")
-    L.append("## License")
-    L.append("")
-    L.append("[MIT](LICENSE) © 2026 jassonbla")
+    L.append("Term lists from "
+             "[@JaceSpidoodle](https://x.com/JaceSpidoodle/status/2129396769113112592), "
+             "[@poteto](https://x.com/poteto/status/2128224903812006072) and "
+             "[@ethan11O1](https://x.com/ethan11o1/status/2130059780110631015) on X. "
+             "[MIT](LICENSE) © 2026 jassonbla")
     L.append("")
     with open(os.path.join(ROOT, "README.md"), "w", encoding="utf8") as f:
         f.write("\n".join(L))
-    print(f"README.md: {len(cats)} categories, {len(terms)} terms")
+    print(f"README.md: {len(cats)} categories, {len(terms)} terms, {len(L)} lines")
 
 
 if __name__ == "__main__":
