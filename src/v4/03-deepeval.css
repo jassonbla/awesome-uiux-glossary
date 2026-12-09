@@ -1,0 +1,147 @@
+<style id="deepeval-css">
+/* ===== Design primitives inherited from deepeval-lab (@ui-sdk/core 0.1.0-beta.1 + app styles.css).
+   Square corners, chroma-0 oklch neutrals, 1px borders, 32px controls, 14px body, weight 600 headings, no chrome motion.
+   Accessibility rules from the audit win where the two disagree: 3:1 control borders, high-contrast focus ring, 44px touch targets. ===== */
+:root{
+  --bg:oklch(1 0 0); --fg:oklch(.145 0 0); --muted:oklch(.528 0 0); --line:oklch(.919 0 0); --line2:oklch(.82 0 0);
+  --surface:oklch(.967 0 0); --surface2:oklch(.95 0 0); /* no deepeval equivalent; kept >=4.5:1 for muted text */ --primary:var(--fg); --on-primary:var(--bg);
+  --good:oklch(.42 .11 165); --bad:oklch(.48 .19 30); --good-bg:oklch(.95 .04 165); --bad-bg:oklch(.95 .035 35);
+  --sans:ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", Roboto, sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r:0; --ctl-h:32px; --ctl-sm:28px; --gut:32px;
+  --ctl-border:oklch(.63 0 0); /* deepeval --ui-input is 1.7:1 on white; kept at >=3:1 */
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:oklch(.145 0 0); --fg:oklch(.985 0 0); --muted:oklch(.706 0 0); --line:oklch(.285 0 0); --line2:oklch(.409 0 0);
+  --surface:oklch(.226 0 0); --surface2:oklch(.26 0 0);
+  /* dark --good/--bad stay as before: demos use them as fills under white text, where deepeval's pale dark pass/fail drop to 2:1 */
+  --good:#4ade80; --bad:#f87171; --good-bg:#12301d; --bad-bg:#3a1414;
+  --ctl-border:oklch(.538 0 0); /* = deepeval --ui-ring-border, 3.9:1 */
+}}
+@media (max-width:640px){:root{--gut:16px}}
+@media (pointer:coarse){:root{--ctl-h:44px;--ctl-sm:36px}}
+html[data-lang="cn"] body{word-break:normal;font-family:ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Segoe UI", Roboto, sans-serif}
+body{font-size:.875rem;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,b,strong{font-weight:600}
+
+/* text links: ui-sdk underline */
+main a:not([class]),.foot a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:.1875rem}
+main a:not([class]):hover,.foot a:hover{text-decoration-color:currentColor}
+code{border-radius:0;background:var(--surface);padding:1px 4px;font-size:.9em}
+kbd{border:1px solid var(--line2);border-radius:0;padding:1px 5px;background:none;font-family:inherit;font-size:.85em}
+mark{border-radius:0}
+.skip{border-radius:0}
+
+/* --- header: flat bar, 32px square controls (44px on touch) --- */
+.top-bar,.chips{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.top-in{max-width:80rem;gap:8px}
+.brand{font-size:.9375rem;font-weight:600;letter-spacing:-.01em;min-height:var(--ctl-h)}
+.brand > .b-full span{font-weight:400}
+.search{height:var(--ctl-h);border-radius:0;padding:0 10px;gap:6px;border-color:var(--ctl-border);transition:none}
+.search:hover{border-color:var(--ctl-border)}
+.search:focus-within{border-color:var(--fg)}
+.search input{font-size:.8125rem}
+.search>svg{color:var(--muted)}
+.lang{height:var(--ctl-h);padding:0 0 0 1px;border:0;border-radius:0;background:none;gap:0}
+.lang button{position:relative;height:var(--ctl-h);min-width:var(--ctl-h);margin-left:-1px;padding:0 10px;border:1px solid var(--ctl-border);border-radius:0;background:var(--bg);color:var(--muted);font-size:.75rem;font-weight:500;letter-spacing:.02em;transition:none}
+.lang button:hover{color:var(--fg);background:var(--surface)}
+.lang button[aria-pressed=true]{z-index:1;border-color:var(--fg);background:var(--surface);color:var(--fg);font-weight:600}
+.lang button:focus-visible{z-index:2}
+.gh-link{width:var(--ctl-h);height:var(--ctl-h);border-radius:0;border-color:var(--ctl-border);color:var(--fg);transition:none}
+.gh-link:hover{background:var(--surface);border-color:var(--ctl-border)}
+.gh-link svg{width:16px;height:16px}
+/* <=560px: narrower language buttons (still full control height) so the search field keeps room at 320px */
+@media (max-width:560px){.lang button{padding:0 4px;min-width:34px}.search{padding:0 8px}}
+@media (min-width:981px){.top-ctl{max-width:56rem}}
+
+/* --- section chips (<=980px) become deepeval tabs: 40px, underline on the current one --- */
+.chips{gap:0;padding-bottom:0;border-bottom:1px solid var(--line);transition:transform .2s ease,visibility 0s linear 0s}
+.chips a{min-height:40px;padding:0 12px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-size:.875rem;font-weight:500;transition:none}
+.chips a:hover:not(.on){color:var(--fg);border-color:transparent}
+.chips a.on{background:none;color:var(--fg);border-color:var(--fg)}
+.chips::after{margin-bottom:0}
+@media (pointer:coarse){.chips a{min-height:44px}}
+
+/* --- layout: deepeval .page width + gutters; prose measure stays 68ch --- */
+.layout{max-width:80rem}
+main{max-width:56rem}
+@media (max-width:980px){main{max-width:56rem}}
+
+/* --- TOC = vertical tabs --- */
+.toc{font-size:.8125rem}
+.toc-h{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);padding:0 12px}
+.toc ol{border-inline-end:1px solid var(--line)}
+.toc li a{min-height:32px;align-items:center;padding:4px 12px;margin-inline-end:-1px;border-radius:0;border-inline-end:2px solid transparent;color:var(--muted);line-height:1.35;transition:none}
+.toc li a:hover{background:none;color:var(--fg)}
+.toc li a.on{background:none;color:var(--fg);font-weight:500;border-inline-end-color:var(--fg)}
+.toc li a .n{font-family:var(--mono);font-size:.75rem}
+@media (pointer:coarse){.toc li a{min-height:44px}}
+
+/* --- intro --- */
+.hero h1{font-size:1.5rem;line-height:1.3;letter-spacing:-.02em;font-weight:600;margin:0 0 8px}
+.hero p{font-size:.875rem;color:var(--muted)}
+.box{border-radius:0;padding:.875rem 1rem;background:var(--surface)}
+.box h2{font-size:.875rem;font-weight:600}
+.abbrs{font-size:.8125rem}
+.abbrs b{font-size:.75rem;font-weight:600}
+.legend{font-size:.8125rem}
+
+/* --- categories + terms: 20 / 17 / 15 --- */
+section.cat > header{border-bottom:1px solid var(--line)}
+section.cat h2{font-size:1.25rem;font-weight:600;letter-spacing:-.015em}
+section.cat h2 small{font-size:.8125rem;font-weight:400}
+section.cat .cat-desc{font-size:.8125rem}
+.term h3{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+.term h3 a.anchor{border-radius:0;font-size:.875rem}
+.term h3 a.anchor:hover{background:var(--surface)}
+.orig{font-size:.8125rem;font-weight:400}
+.desc{font-size:.9375rem;line-height:1.7}
+.ex{font-size:.8125rem}
+.ex b{font-size:.75rem;font-weight:600}
+
+/* --- shared demo frame --- */
+.demo{border-radius:0}
+.demo-bar{background:var(--surface);font-size:.8125rem}
+.demo-bar .lbl{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:0;text-transform:none}
+.demo-body{padding:16px}
+.panel{border-radius:0;padding:12px}
+.tag{font-size:.75rem;font-weight:500}
+.toast{border-radius:0}
+.btn{min-height:var(--ctl-h);padding:0 12px;border-radius:0;font-size:.8125rem;font-weight:500;transition:none}
+.btn.sm{min-height:var(--ctl-sm);padding:0 10px;font-size:.75rem}
+.seg{padding:0 0 0 1px;gap:0;border:0;border-radius:0;background:none}
+.seg button{position:relative;min-height:var(--ctl-h);margin-left:-1px;padding:0 12px;border:1px solid var(--ctl-border);border-radius:0;background:var(--bg);color:var(--muted);font-size:.8125rem;font-weight:500;transition:none}
+.seg button:is([aria-pressed="true"],[aria-selected="true"]){z-index:1;border-color:var(--fg);background:var(--surface);color:var(--fg)}
+.seg button:focus-visible{z-index:2}
+.chk{min-height:var(--ctl-h);gap:6px;font-size:.8125rem}
+.chk input{width:16px;height:16px}
+.field{min-height:var(--ctl-h);padding:0 10px;border-radius:0;font-size:.8125rem}
+textarea.field{padding:6px 10px}
+.field:focus{border-color:var(--fg)}
+/* hover = muted fill (ui-sdk); press = a step darker, no scale (deepeval has no motion). Bad halves untouched. */
+.btn:not(:disabled):not(.primary):not([data-side=bad] *):hover{background:var(--surface);border-color:var(--ctl-border)}
+.seg button:not([aria-pressed="true"]):not([aria-selected="true"]):not([data-side=bad] *):hover{background:var(--surface);color:var(--fg)}
+:is(.btn:not(:disabled),.seg button,.chips a,.lang button,.gh-link,.to-top):not([data-side=bad] *):active{transform:none}
+:is(.btn:not(:disabled):not(.primary),.seg button,.lang button,.gh-link,.to-top):not([data-side=bad] *):active{background:var(--surface2)}
+@media (pointer:coarse){.btn,.chk,.field,.seg button{min-height:var(--ctl-h)}}
+
+/* --- empty state, sources (deepeval cards: collapsed 1px grid), footer, back-to-top --- */
+.empty-sugg .btn,.empty-try .btn{border-radius:0}
+.sources{border-top:1px solid var(--line)}
+.sources h2{font-size:1.0625rem;font-weight:600;letter-spacing:-.01em}
+.sources-lead{font-size:.8125rem}
+.sources-list{gap:0;border:1px solid var(--line)}
+.sources-list li + li a{border-top:1px solid var(--line)}
+.sources-list a{border:0;border-radius:0;background:none;padding:1rem 1.125rem}
+.sources-list a:hover{background:var(--surface)}
+.sources-list a:focus-visible{outline-offset:-2px}
+.sources-list .sh{font-weight:600}
+.sources-list .sd{font-size:.8125rem}
+.sources-list .su{color:var(--muted)}
+footer.foot{font-size:.8125rem}
+.foot-in{max-width:80rem}
+@media (min-width:981px){.foot-in{max-width:80rem}.foot-in::before{max-width:56rem}}
+@media (max-width:980px){.foot-in{max-width:56rem}}
+.to-top{border-radius:0;border-color:var(--ctl-border)}
+.to-top:hover{background:var(--surface);border-color:var(--ctl-border)}
+</style>
