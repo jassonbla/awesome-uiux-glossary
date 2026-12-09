@@ -1,0 +1,26 @@
+<style id="v4-css">
+.lang{display:flex;flex:none;border:1px solid var(--line2);border-radius:999px;padding:2px;background:var(--bg)}
+.lang button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;border:0;background:transparent;color:var(--muted);padding:3px 10px;border-radius:999px;cursor:pointer;min-height:28px;min-width:36px}
+.lang button:hover{color:var(--fg)}
+.lang button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);cursor:default}
+.lang button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (max-width:560px){.top-in{gap:8px}.lang button{padding:3px 8px;min-width:32px}}
+#toc li a .n{flex:none;white-space:nowrap;margin-left:6px}
+@media (max-width:560px){.search{padding:0 10px}.search .count{display:none}.search.active .count{display:inline}}
+/* Chinese: prefer Simplified Chinese system fonts */
+html[data-lang="cn"] body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",Roboto,"Helvetica Neue",Arial,sans-serif}
+/* mobile: keep brand + 3-way toggle on one row */
+@media (max-width:560px){.lang button{padding:3px 7px;min-width:30px}}
+@media (max-width:400px){.brand span{display:none}}
+/* Sources section (very bottom) */
+.sources{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.sources h2{font-size:20px;margin:0 0 6px}
+.sources-lead{margin:0 0 14px;color:var(--muted);font-size:14px}
+.sources-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sources-list a{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:var(--fg)}
+.sources-list a:hover{border-color:var(--primary)}
+.sources-list a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.sources-list .sh{font-weight:700}
+.sources-list .sd{font-size:14px;color:var(--muted)}
+.sources-list .su{font-family:var(--mono);font-size:12px;color:var(--primary);overflow-wrap:anywhere}
+</style>
