@@ -151,4 +151,26 @@ footer.foot{font-size:.8125rem}
 .abbrs .ax{min-width:0}
 @media (max-width:980px){.abbrs{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr)}}
 @media (max-width:640px){.abbrs{grid-template-columns:max-content minmax(0,1fr)}}
+/* --- shared page grid: header inner (.top-in) and body (.layout) use the same container, gutters and columns,
+   so the brand starts on the sidebar's text edge and the GitHub button ends on the content column's right edge --- */
+:root{--page-max:80rem; --side-w:250px; --col-gap:48px; --content-max:56rem; --toc-pad:0px}
+.top-in,.layout{max-width:var(--page-max);margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+@media (min-width:981px){
+  .top-in,.layout{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);column-gap:var(--col-gap)}
+  .top-ctl{max-width:var(--content-max);justify-self:start;width:100%}
+  main{max-width:var(--content-max)}
+}
+/* sidebar text starts on the sidebar column's edge (the 12px inset was the drift) */
+.toc-h{padding-left:var(--toc-pad)}
+.toc li a{padding-left:var(--toc-pad)}
+/* --- term heading anchor: right after the title text, 0.35em gap, muted; 32x32 target kept (hit area extends via ::after) --- */
+.term h3{column-gap:.35em}
+.term h3 a.anchor{position:relative;min-width:0;padding:0;justify-content:flex-start;margin:-6px 0}
+.term h3 a.anchor::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,32px);height:max(100%,32px);transform:translate(-50%,-50%)}
+/* --- category count: small muted number on the heading line, like the sidebar counts --- */
+section.cat h2 small.cat-n{display:inline;font-family:var(--mono);font-size:.75rem;font-weight:400;color:var(--muted);margin:0 0 0 .5em;letter-spacing:0;vertical-align:.15em;font-variant-numeric:tabular-nums}
+/* --- one shared measure for text blocks in terms and category intros (fixed rem, not ch per font size) --- */
+:root{--measure:36.5rem}
+.desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
+.nowrap{white-space:nowrap}
 </style>

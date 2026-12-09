@@ -189,6 +189,9 @@ TERMS.push(
  get desc(){return Tx(1079)},
  get ex(){return Tx(1080)}},
 // ---- c20 Layout
+{id:"alignment",cat:"c20",ko:"정렬",en:"Alignment",demo:"alignment",
+ get desc(){return Tx(1688)},
+ get ex(){return Tx(1689)}},
 {id:"masonry-layout",cat:"c20",ko:"메이슨리 레이아웃",en:"Masonry layout",demo:"masonry-layout",
  get desc(){return Tx(1081)},
  get ex(){return Tx(1082)}},

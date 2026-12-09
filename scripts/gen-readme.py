@@ -20,8 +20,10 @@ LIVE = "https://awesome-uiux-glossary.vercel.app"
 DUMP_JS = r"""
 const fs = require("fs"), path = require("path");
 const S = path.join(process.argv[1], "src");
-eval(fs.readFileSync(path.join(S, "v3/gen/i18n-dict.js"), "utf8").replace("const I18N", "global.I18N"));
-global.Tx = (i, ...a) => { let s = I18N[i][0]; a.forEach((v, k) => s = s.split("{" + k + "}").join(v)); return s; };
+// v4 dictionary (EN at index 0) includes the strings added by the v4 build steps; fall back to v3 if it is missing.
+const dictPath = fs.existsSync(path.join(S, "v4/gen/i18n-dict.js")) ? path.join(S, "v4/gen/i18n-dict.js") : path.join(S, "v3/gen/i18n-dict.js");
+eval(fs.readFileSync(dictPath, "utf8").replace("const I18N", "global.I18N"));
+global.Tx = (i, ...a) => { let s = I18N[i][0].replace(/<\/?(span)( class="nowrap")?>/g, ""); a.forEach((v, k) => s = s.split("{" + k + "}").join(v)); return s; };
 eval(fs.readFileSync(path.join(S, "v3/gen/03-data.js"), "utf8").replace(/^const (ABBRS|CATS|TERMS)/gm, "global.$1"));
 eval(fs.readFileSync(path.join(S, "v3/gen/13-data-v2.js"), "utf8").replace(/^const E1/m, "global.E1"));
 const out = {
@@ -45,7 +47,7 @@ def main():
     cats, terms = data["cats"], data["terms"]
     by_cat = {c["id"]: [t for t in terms if t["cat"] == c["id"]] for c in cats}
     assert len(cats) == 21, len(cats)
-    assert len(terms) == 151, len(terms)
+    assert len(terms) == 152, len(terms)
     assert sum(len(v) for v in by_cat.values()) == len(terms), "term with unknown category"
 
     used = {}
@@ -62,7 +64,7 @@ def main():
     L = []
     L.append("# awesome-uiux-glossary")
     L.append("")
-    L.append("An interactive, self-contained, single-file HTML glossary of 151 UI/UX and interaction "
+    L.append("An interactive, self-contained, single-file HTML glossary of 152 UI/UX and interaction "
              "terms across 21 categories, each with a live demo.")
     L.append("")
     L.append(f"Live: [{LIVE}]({LIVE})")

@@ -94,3 +94,34 @@ DEMOS.lightbox = root => {
     if(good){ $('.lb-x',lb).onclick=close; $('.lb-p',lb).onclick=()=>show(cur-1); $('.lb-n',lb).onclick=()=>show(cur+1); lb.addEventListener('click',e=>{ if(e.target===lb) close(); }); w.addEventListener('keydown',e=>{ if(!lb.classList.contains('open')) return; if(e.key==='Escape') close(); if(e.key==='ArrowRight') show(cur+1); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='Tab'){ const f=$$('button',lb); const i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } }); }
   });
 };
+
+DEMOS['alignment'] = root => {
+  const s = shell(root, Tx(1690));
+  const bar = (w, extra='') => `<i style="display:block;height:5px;background:var(--line2);width:${w}%;${extra}"></i>`;
+  const page = side => {
+    const bad = side==='bad';
+    // bad: the header's container is inset differently and uses a smaller column gap than the body grid
+    const hdrCols = bad ? '56px minmax(0,1fr)' : '72px minmax(0,1fr)';
+    const hdrGap = bad ? '8px' : '14px';
+    const hdrPad = bad ? '0 28px 0 4px' : '0 12px';
+    return `<div class="al-page" style="position:relative;border:1px solid var(--line);background:var(--bg);font-size:.6875rem;overflow:hidden">
+      <div style="padding:${hdrPad};border-bottom:1px solid var(--line);background:var(--surface)">
+        <div style="display:grid;grid-template-columns:${hdrCols};column-gap:${hdrGap};align-items:center;height:26px">
+          <b style="font-weight:600;white-space:nowrap;overflow:hidden">${Tx(1694)}</b>
+          <div style="display:flex;justify-content:flex-end;gap:4px;align-items:center"><span style="height:12px;flex:1;max-width:64px;border:1px solid var(--line2);display:inline-block"></span><span style="width:12px;height:12px;border:1px solid var(--ctl-border);display:inline-block"></span></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;padding:8px 12px 12px">
+        <div style="color:var(--muted);display:flex;flex-direction:column;gap:5px"><span style="font-family:var(--mono);font-size:.625rem;line-height:1.2;white-space:nowrap">${Tx(1695)}</span>${bar(90)}${bar(70)}${bar(80)}</div>
+        <div style="display:flex;flex-direction:column;gap:5px">${bar(60,'height:8px;background:var(--fg);opacity:.75')}${bar(100)}${bar(92)}${bar(84)}<div style="margin-top:4px;height:30px;border:1px solid var(--line);background:var(--surface)"></div></div>
+      </div>
+      <div class="al-guide" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:12px;border-left:1px dashed var(--bad);display:none"></div>
+      <div class="al-guide" aria-hidden="true" style="position:absolute;top:0;bottom:0;right:12px;border-left:1px dashed var(--bad);display:none"></div>
+    </div>`;
+  };
+  s.body.innerHTML = pairHTML(Tx(1691), Tx(1692), page);
+  let on = true;
+  const set = () => $$('.al-guide', s.body).forEach(g => g.style.display = on ? 'block' : 'none');
+  s.add(chk(Tx(1693), true, v => { on = v; set(); }));
+  set();
+};

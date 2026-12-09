@@ -47,3 +47,30 @@ for i, v in abbr.items():
 open(p,'w',encoding='utf8').write('const I18N='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
 print('gloss fixes done; misses:',log)
 print('abbreviation asides removed')
+
+# Keep Fitts's-law formula on one line (no break inside "log₂(D/W + 1)").
+for li in range(3):
+    f = "MT = a + b · log₂(D/W + 1)"
+    if '<span class="nowrap">' + f not in d[142][li]:
+        d[142][li] = d[142][li].replace(f, '<span class="nowrap">' + f + '</span>')
+# New term "Alignment" (Layout): desc + In-the-UI example, and its demo strings.
+new_terms = [
+  ["Alignment means elements share a small set of common edges or axes (grid lines), so the eye can read the order of the page. When edges drift apart by even a few pixels, the layout looks ragged even though nothing is technically wrong.",
+   "정렬은 요소들이 적은 수의 공통된 가장자리나 축(그리드 선)을 함께 쓰는 것이다. 그래서 눈이 페이지의 질서를 읽어 낸다. 가장자리가 몇 픽셀만 어긋나도, 기술적으로 틀린 곳은 없어도 레이아웃이 들쭉날쭉해 보인다.",
+   "对齐是指各个元素共用少数几条共同的边缘或轴线（网格线），这样眼睛就能读出页面的秩序。边缘哪怕只错开几个像素，即使技术上没有出错，布局看起来也会参差不齐。"],
+  ["The site logo lines up with the left edge of the sidebar below it, and the icon at the right end of the header lines up with the right edge of the content. If the header has a different container width or column gap, those edges drift.",
+   "사이트 로고가 아래 사이드바의 왼쪽 가장자리와 맞고, 헤더 오른쪽 끝의 아이콘이 본문의 오른쪽 가장자리와 맞는다. 헤더의 컨테이너 너비나 열 간격이 다르면 이 가장자리들이 어긋난다.",
+   "网站标志与下方侧边栏的左边缘对齐，头部右端的图标与正文的右边缘对齐。如果头部的容器宽度或列间距不同，这些边缘就会错开。"],
+  ["Compare the header with the page below it. Turn on the guide lines to see which edges line up.",
+   "헤더와 그 아래 페이지를 비교해 보세요. 안내선을 켜면 어느 가장자리가 맞는지 보입니다.",
+   "比较头部与下方的页面。打开辅助线，看看哪些边缘对齐了。"],
+  ["Header and body use different grids", "헤더와 본문이 서로 다른 그리드", "头部与正文使用不同的网格"],
+  ["Header and body share one grid", "헤더와 본문이 하나의 그리드를 공유", "头部与正文共用一个网格"],
+  ["Show guide lines", "안내선 보기", "显示辅助线"],
+  ["Logo", "로고", "标志"],
+  ["Categories", "카테고리", "分类"],
+]
+base_new = len(d)
+d += new_terms
+open(p,'w',encoding='utf8').write('const I18N='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
+print('new term strings at', list(range(base_new, len(d))))

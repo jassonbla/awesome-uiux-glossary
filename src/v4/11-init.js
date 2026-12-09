@@ -57,7 +57,7 @@
       const terms = TERMS.filter(t => t.cat===c.id);
       const name = LANG==='ko' ? c.ko : LANG==='cn' ? c.zh : c.en;
       const sub = nTerms(terms.length);
-      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}<small>${sub}</small></h2><p class="cat-desc">${c.desc}</p></header></section>`);
+      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name} <small class="cat-n" aria-label="${sub}">${terms.length}</small></h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
         const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span><a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);

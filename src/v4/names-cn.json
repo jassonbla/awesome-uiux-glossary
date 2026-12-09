@@ -73,6 +73,7 @@
  "asymmetric-layout":"非对称布局",
  "hero-section":"首屏区域",
  "sticky-navigation":"固定导航",
+ "alignment":"对齐",
  "responsive-grid":"响应式网格",
  "floating-action-button":"FAB（浮动操作按钮）",
  "bottom-sheet":"底部面板",

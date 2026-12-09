@@ -1,6 +1,6 @@
 # awesome-uiux-glossary
 
-An interactive, self-contained, single-file HTML glossary of 151 UI/UX and interaction terms across 21 categories, each with a live demo.
+An interactive, self-contained, single-file HTML glossary of 152 UI/UX and interaction terms across 21 categories, each with a live demo.
 
 Live: [https://awesome-uiux-glossary.vercel.app](https://awesome-uiux-glossary.vercel.app)
 
@@ -25,7 +25,7 @@ Live: [https://awesome-uiux-glossary.vercel.app](https://awesome-uiux-glossary.v
 17. [Mouse interactions](#mouse-interactions) (10 terms)
 18. [Scrolling](#scrolling) (9 terms)
 19. [Typography effects](#typography-effects) (10 terms)
-20. [Layout](#layout) (10 terms)
+20. [Layout](#layout) (11 terms)
 21. [UX patterns](#ux-patterns) (7 terms)
 
 ## Input feel & interaction precision
@@ -643,6 +643,10 @@ An effect that slices letters or an image into pieces, misaligns them, and split
 ## Layout
 
 Names for patterns that divide up the screen.
+
+### Alignment
+
+Alignment means elements share a small set of common edges or axes (grid lines), so the eye can read the order of the page. When edges drift apart by even a few pixels, the layout looks ragged even though nothing is technically wrong.
 
 ### Masonry layout
 

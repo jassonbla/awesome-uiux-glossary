@@ -14,7 +14,7 @@ python3 $S/v4/langfix/gloss.py    # drop English glosses / English category labe
 python3 $S/v4/rem_inline.py       # inline font-size px -> rem so demo text follows the browser font size
 G=$S/v4/gen
 {
-  sed '$d' $S/base/01-head.html | sed -e 's#<html lang="ko">#<html lang="en">#' -e 's#<title>.*</title>#<title>UI/UX Glossary: learn by touching</title>#'
+  sed '$d' $S/base/01-head.html | sed -e 's#<html lang="ko">#<html lang="en">#' -e 's#<title>.*</title>#<title>UI/UX Glossary</title>#'
   cat $S/v2/00-extra.css $S/v4/00-extra-v4.css $S/v4/01-fixes.css $S/v4/03-deepeval.css
   echo '</head>'
   cat $S/v4/02-body.html
