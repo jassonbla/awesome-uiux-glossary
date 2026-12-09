@@ -1,0 +1,152 @@
+<style id="fix-css">
+/* ===== Self-audit fixes (Dec 2026). Chrome stays monochrome; colour only in demos and state. ===== */
+/* tokens: control border (>=3:1 non-text contrast), header height (set from JS), page gutter */
+:root{--ctl-border:#8c8c8c;--hdr-h:57px;--gut:24px;--sp:16px}
+@media (prefers-color-scheme:dark){:root{--ctl-border:#6b6b6b}}
+@media (max-width:560px){:root{--gut:16px}}
+html{scroll-padding-top:calc(var(--hdr-h) + var(--sp))}
+
+/* --- header: bar + chips carry their own background so the chips can slide away without layout shift --- */
+.top{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;pointer-events:none}
+.top-bar,.chips{pointer-events:auto;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top-bar{position:relative;z-index:2;border-bottom:1px solid var(--line)}
+.top-in{gap:8px;padding:8px max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left))}
+.brand{font-size:1rem;display:inline-flex;align-items:center;min-height:var(--ctl-h);flex:none}
+.brand > .b-full,.brand > .b-short{color:inherit;font-weight:inherit}
+.brand > .b-full{display:inline}
+.brand > .b-short{display:none}
+/* <=420px: short brand so the search field keeps room for its placeholder down to 320px */
+@media (max-width:420px){.brand > .b-full{display:none}.brand > .b-short{display:inline}}
+.brand:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.top-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0}
+.search-wrap{display:flex;flex:1;min-width:0;max-width:440px}
+.search{flex:1;max-width:none;margin-left:0;border-color:var(--ctl-border);transition:border-color .12s}
+.search:hover{border-color:var(--fg)}
+.search:focus-within{border-color:var(--fg);outline:2px solid var(--fg);outline-offset:2px}
+.search input{font-size:.875rem}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search .count{font-size:.75rem}
+.lang,.gh-link{border-color:var(--ctl-border)}
+.lang button{font-size:.75rem;transition:color .12s,background-color .12s,transform .08s}
+.lang button:focus-visible,.gh-link:focus-visible{outline-color:var(--fg)}
+.gh-link{transition:color .12s,border-color .12s,transform .08s}
+/* desktop: header grid = content grid, so the controls end on the content column's right edge */
+@media (min-width:981px){
+  .top-in{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:48px}
+  .top-ctl{max-width:760px}
+}
+/* section chips (<=980px) */
+.chips{position:relative;z-index:1;gap:8px;padding:0 max(var(--gut),env(safe-area-inset-right)) 8px max(var(--gut),env(safe-area-inset-left));border-bottom:1px solid var(--line);transition:transform .2s ease,visibility 0s linear 0s}
+.chips a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;font-size:.875rem;border-color:var(--ctl-border);transition:color .12s,border-color .12s,background-color .12s,transform .08s}
+.chips a:hover:not(.on){color:var(--fg);border-color:var(--fg)}
+.chips::after{content:"";flex:none;position:sticky;right:calc(-1 * max(var(--gut),env(safe-area-inset-right)));width:40px;margin-left:-40px;align-self:stretch;margin-top:-1px;margin-bottom:-9px;background:linear-gradient(90deg,transparent,var(--bg) 85%);pointer-events:none;transition:opacity .15s}
+.chips.at-end::after{opacity:0}
+@media (max-width:980px){
+  .top:not(.chips-off) .top-bar{border-bottom-color:transparent}
+  .top.chips-off .chips{transform:translateY(calc(-100% - 1px));visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+}
+
+/* --- layout + TOC --- */
+.layout{padding:0 max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+.toc{top:var(--hdr-h);max-height:calc(100vh - var(--hdr-h));padding:32px 0 48px;font-size:.875rem}
+.toc-h{font-size:.75rem;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;padding:0 12px;font-weight:600}
+.toc li a{padding:6px 12px;transition:background-color .12s,color .12s}
+.toc li a .n{color:var(--muted)}
+main{padding:32px 0 64px}
+
+/* --- type scale 12/14/16/20/24/40 + spacing 4/8/12/16/24/32/48/64 + measure --- */
+.hero h1{margin:8px 0 16px}
+.hero p{max-width:68ch;margin:0 0 12px}
+.hero .src{font-size:.875rem}
+.box{padding:16px;margin:24px 0}
+.box h2{font-size:1rem}
+.abbrs{font-size:.875rem;gap:4px 16px}
+.abbrs b{font-size:.75rem;margin-right:8px}
+.legend{font-size:.875rem}
+section.cat > header{padding-bottom:8px}
+section.cat h2 small{font-size:.875rem;margin-top:4px}
+section.cat .cat-desc{font-size:.875rem;max-width:68ch}
+.term{padding:32px 0}
+.term h3 a.anchor{font-size:1rem}
+.badge{font-size:.75rem}
+.desc{max-width:68ch;margin:8px 0}
+.ex{max-width:68ch;font-size:.875rem}
+.ex b{font-size:.75rem;margin-right:8px}
+.demo-bar{font-size:.875rem}
+.demo-bar .lbl{font-size:.75rem}
+.tag,.small,.readout,.toast{font-size:.75rem}
+.chk{font-size:.875rem}
+.field{font-size:.875rem}
+
+/* --- deep-link anchor: visible on touch/keyboard; hover-reveal only with a fine hovering pointer --- */
+.term h3 a.anchor{color:var(--muted);opacity:1;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;margin:-6px 0;border-radius:8px}
+.term h3 a.anchor:hover{color:var(--fg);background:var(--surface)}
+@media (hover:hover) and (pointer:fine){
+  .term h3 a.anchor{opacity:0}
+  .term:hover h3 a.anchor,.term h3 a.anchor:focus-visible{opacity:1}
+}
+
+/* --- shared demo controls: three height tiers 32 (sm) / 40 (md) / 44 (touch) --- */
+.btn{min-height:40px;padding:0 12px;font-size:.875rem;border-color:var(--ctl-border);transition:transform .08s ease-out,background-color .12s,border-color .12s,color .12s}
+.btn.sm{min-height:32px;padding:0 8px;font-size:.75rem}
+.btn.primary{border-color:var(--primary)}
+.seg{border-color:var(--ctl-border);border-radius:10px;padding:3px;gap:2px}
+.seg button{min-height:32px;padding:0 12px;font-size:.75rem;transition:color .12s,background-color .12s,transform .08s}
+.seg button[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
+.chk{min-height:32px}
+.field{min-height:40px;border-color:var(--ctl-border)}
+textarea.field{min-height:64px}
+select.field:focus-visible,select:focus-visible{outline:2px solid var(--fg);outline-offset:-1px}
+.field::placeholder{color:var(--muted);opacity:1}
+.hv-menu li:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+/* hover + pressed feedback (left off the "bad" halves, which may be teaching missing feedback) */
+.btn.primary:not(:disabled):not([data-side=bad] *):hover{background:color-mix(in srgb,var(--primary) 82%,var(--bg));border-color:color-mix(in srgb,var(--primary) 82%,var(--bg))}
+.seg button:not([aria-pressed="true"]):not([aria-selected="true"]):not([data-side=bad] *):hover{color:var(--fg);background:var(--surface2)}
+:is(.btn:not(:disabled),.seg button,.chips a,.lang button,.gh-link,.to-top):not([data-side=bad] *):active{transform:scale(.97)}
+
+/* --- touch: 44px targets (header controls stay at the shared 40px height) --- */
+@media (pointer:coarse){
+  .brand{min-height:44px;margin:-2px 0}
+  .chips a{min-height:40px;padding:0 16px}
+  .btn,.chk,.field,.seg button{min-height:44px}
+  .btn.sm{min-height:36px}
+  .demo input[type=range]{height:44px;margin:0}
+  .demo summary{min-height:44px;display:flex;align-items:center}
+  .demo fieldset label{min-height:44px;display:flex;align-items:center}
+  .toc li a{min-height:44px;align-items:center}
+}
+
+/* --- search mode: hide intro so results start at the top; empty state --- */
+body.searching .hero,body.searching main > .box{display:none}
+mark{border-radius:4px;padding:0 1px}
+.empty{padding:48px 0}
+.empty p{margin:0 0 16px}
+.empty-try{font-size:.875rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.empty-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+
+/* --- footer (outside main, aligned to the content column) --- */
+footer.foot{margin:0;border:0;padding:0 max(var(--gut),env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left));font-size:.875rem}
+.foot-in{max-width:1180px;margin:0 auto;border-top:1px solid var(--line);padding-top:24px}
+@media (min-width:981px){.foot-in{max-width:1180px;padding-left:298px;border-top:0;position:relative}.foot-in::before{content:"";position:absolute;top:0;left:298px;right:0;max-width:760px;border-top:1px solid var(--line)}.foot-in p{max-width:68ch}}
+@media (max-width:980px){.foot-in{max-width:760px}}
+.sources{margin-top:48px;padding-top:24px}
+.sources h2{font-size:1.25rem;margin:0 0 8px}
+.sources-lead{font-size:.875rem;margin:0 0 16px}
+.sources-list{gap:8px}
+.sources-list a{padding:12px 16px;gap:4px}
+.sources-list a:hover,.sources-list a:focus-visible{border-color:var(--fg);outline-color:var(--fg)}
+.sources-list .sd{font-size:.875rem}
+.sources-list .su{font-size:.75rem;color:var(--muted)}
+
+/* --- back to top --- */
+.to-top{position:fixed;z-index:40;right:max(16px,calc(env(safe-area-inset-right) + 16px));bottom:max(16px,calc(env(safe-area-inset-bottom) + 16px));width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ctl-border);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .15s,transform .15s,visibility 0s linear .15s,border-color .12s}
+.to-top.show{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s,visibility 0s,border-color .12s}
+.to-top:hover{border-color:var(--fg)}
+.to-top.show:active{transform:scale(.97)}
+
+/* --- reduced motion: stop every animation/transition except the loading spinner --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .spin{animation-duration:.7s!important;animation-iteration-count:infinite!important}
+}
+</style>

@@ -11,10 +11,11 @@ python3 $S/v4/patch_names_v4.py   # Chinese names for the 81 terms / 10 categori
 python3 $S/v4/patch_core_v4.py    # drop the repeated "DEMO" label; localize abbreviation expansions
 python3 $S/v4/langfix/spec.py     # localize decorative English specimen text in demos
 python3 $S/v4/langfix/gloss.py    # drop English glosses / English category labels in KO and CN text
+python3 $S/v4/rem_inline.py       # inline font-size px -> rem so demo text follows the browser font size
 G=$S/v4/gen
 {
   sed '$d' $S/base/01-head.html | sed -e 's#<html lang="ko">#<html lang="en">#' -e 's#<title>.*</title>#<title>UI/UX Glossary: learn by touching</title>#'
-  cat $S/v2/00-extra.css $S/v4/00-extra-v4.css
+  cat $S/v2/00-extra.css $S/v4/00-extra-v4.css $S/v4/01-fixes.css
   echo '</head>'
   cat $S/v4/02-body.html
   echo '<script>'
