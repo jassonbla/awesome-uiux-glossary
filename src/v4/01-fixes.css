@@ -16,7 +16,7 @@ html{scroll-padding-top:calc(var(--hdr-h) + var(--sp))}
 .brand > .b-full{display:inline}
 .brand > .b-short{display:none}
 /* <=369px: short "UI/UX" brand so the search field keeps room for its placeholder down to 320px (was <=420px while the brand carried a tagline) */
-@media (max-width:369px){.brand > .b-full{display:none}.brand > .b-short{display:inline}}
+@media (max-width:351px){.brand > .b-full{display:none}.brand > .b-short{display:inline}}
 .brand:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .top-ctl{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1;min-width:0}
 .search-wrap{display:flex;flex:1;min-width:0;max-width:440px}
@@ -105,13 +105,6 @@ select.field:focus-visible,select:focus-visible{outline:2px solid var(--fg);outl
   .toc li a{min-height:44px;align-items:center}
 }
 
-/* --- search mode: hide intro so results start at the top; empty state --- */
-body.searching .hero,body.searching main > .box{display:none}
-mark{border-radius:4px;padding:0 1px}
-.empty{padding:48px 0}
-.empty p{margin:0 0 16px}
-.empty-try{font-size:.875rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
-.empty-sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 
 /* --- footer (outside main, aligned to the content column) --- */
 footer.foot{margin:0;border:0;padding:0 max(var(--gut),env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(var(--gut),env(safe-area-inset-left));font-size:.875rem}

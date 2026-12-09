@@ -7,6 +7,7 @@ const Tx = (i, ...a) => { const e = I18N[i]; const s = e[LI()]; return a.length 
 const LOCALE = () => LANG==='ko' ? 'ko-KR' : LANG==='cn' ? 'zh-CN' : 'en-US';
 const money = n => LANG==='ko' ? (n*10000).toLocaleString('ko-KR')+'원' : LANG==='cn' ? '¥'+(n*50).toLocaleString('zh-CN') : '$'+(n*10).toLocaleString('en-US');
 const nNotes = n => LANG==='ko' ? n+'개' : LANG==='cn' ? n+' 条' : n+(n===1?' note':' notes');
+const nRes = n => LANG==='ko' ? n+'개 결과' : LANG==='cn' ? n+' 个结果' : n+(n===1?' result':' results');
 const nTerms = n => LANG==='ko' ? n+'개' : LANG==='cn' ? n+' 个术语' : n+(n===1?' term':' terms');
 // UI strings that live outside the demo code: key -> [en, ko]
 // UI strings that live outside the demo code: key -> [en, ko, cn]
@@ -35,8 +36,9 @@ const STR = {
   demoerr: ["Couldn’t load this demo.","데모를 불러오지 못했습니다.","无法加载此演示。"],
   demow: ["demo","데모","演示"],
   copied: ["Link copied","링크 복사됨","链接已复制"],
-  qclear: ["Clear search","검색어 지우기","清除搜索"],
-  qtry: ["Try:","이렇게 찾아 보세요:","试试："],
+  sclose: ["Close","닫기","关闭"],
+  sres: ["Search results","검색 결과","搜索结果"],
+  shint: ["Type a term name in English, Korean or Chinese.","용어 이름을 영어, 한국어, 중국어로 입력하세요.","输入术语名称（英文、韩文或中文均可）。"],
   totop: ["Back to top","맨 위로","回到顶部"],
   canvasw: ["animated illustration","움직이는 그림","动态示意图"],
   figw: ["diagram","도식","示意图"],

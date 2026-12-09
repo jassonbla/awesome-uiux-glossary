@@ -1,13 +1,9 @@
 // ---------- render (language-aware) ----------
 (function init(){
   const content = $('#content'), toc = $('#toc'), chips = $('#chips');
-  const q = $('#q'), cnt = $('#qcount'), empty = $('#empty');
+  const q = $('#q'), cnt = $('#qcount');
   const total = TERMS.length;
   const ALL = location.search.includes('all');
-  const withLang = (l, fn) => { const o = LANG; LANG = l; try{ return fn(); } finally { LANG = o; } };
-  // hidden cross-language search text (stored in data-search, never rendered): ko + en + zh + id + desc/ex in each language
-  const blob = t => (t.ko+' '+t.en+' '+(t.zh||'')+' '+t.id+' '+['en','ko','cn'].map(l => withLang(l, () => t.desc+' '+t.ex)).join(' ')).replace(/<[^>]+>/g,' ').toLowerCase();
-  const BLOB = {}; TERMS.forEach(t => BLOB[t.id] = blob(t));
 
   const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; io.unobserve(e.target); initDemo(e.target); }), {rootMargin:'600px 0px'});
   const hdr = $('#hdr'), root = document.documentElement;
@@ -63,7 +59,6 @@
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
         const art = h(`<article class="term" id="t-${t.id}"><h3>${headingLink('t-'+t.id, nm)}</h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
-        art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });
       content.appendChild(sec);
@@ -109,33 +104,6 @@
     }
   });
 
-  // highlight matches inside the visible hits (restored before every new query)
-  const MARKED = new Map();
-  function highlight(v){ MARKED.forEach((html, el) => { el.innerHTML = html; }); MARKED.clear(); if(!v) return;
-    const re = new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-    $$('.term:not(.hidden)', content).forEach(a => $$('h3 > span, .desc, .ex', a).forEach(el => { if(!el.textContent.toLowerCase().includes(v)) return; MARKED.set(el, el.innerHTML);
-      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = []; while(w.nextNode()) nodes.push(w.currentNode);
-      nodes.forEach(n => { const s = n.nodeValue; if(!s.toLowerCase().includes(v)) return; const f = document.createDocumentFragment(); let i = 0, m; re.lastIndex = 0;
-        while((m = re.exec(s))){ if(!m[0].length){ re.lastIndex++; continue; } if(m.index > i) f.append(s.slice(i, m.index)); const mk = document.createElement('mark'); mk.textContent = m[0]; f.append(mk); i = m.index + m[0].length; }
-        f.append(s.slice(i)); n.replaceWith(f); }); })); }
-  const SUGG = ['fsm','debounce','hysteresis'];
-  const tName = t => LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-  function renderSugg(){ const box = $('#qsugg'); box.textContent = '';
-    SUGG.map(id => TERMS.find(t => t.id===id)).filter(Boolean).forEach(t => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = tName(t); b.onclick = () => { q.value = tName(t); filter(); q.focus(); }; box.append(b); }); }
-  $('#qclear').addEventListener('click', () => { q.value = ''; filter(); q.focus(); });
-  let lastV = '', preY = 0;
-  function filter(){ const v = q.value.trim().toLowerCase(); let shown=0; q.parentElement.classList.toggle('active', !!v);
-    const was = lastV; lastV = v; if(v && !was) preY = scrollY;
-    document.body.classList.toggle('searching', !!v); MARKED.forEach((html, el) => { el.innerHTML = html; }); MARKED.clear();
-    $$('section.cat', content).forEach(sec => { let n=0; $$('.term', sec).forEach(a => { const ok = !v || a.dataset.search.includes(v); a.classList.toggle('hidden', !ok); if(ok){ n++; if(v) { const d=$('.demo',a); if(d && !d.firstChild){ io.unobserve(d); initDemo(d); } } } });
-      sec.classList.toggle('hidden', n===0); shown+=n; const li=$(`#toc li[data-c="${sec.id}"]`); li.classList.toggle('hide', n===0); $('.n',li).textContent = v ? n : $$('.term',sec).length; });
-    cnt.textContent = v ? `${shown} / ${total}` : nTerms(total); empty.classList.toggle('show', shown===0); if(shown===0) renderSugg();
-    highlight(v);
-    if(v !== was){ pin = null;
-      if(v){ const f = $('section.cat:not(.hidden)', content); scrollTo({top: f ? f.getBoundingClientRect().top + scrollY - (HDR + 16) : 0, behavior:'instant'}); }  // first hit's category header at the top
-      else scrollTo({top: preY, behavior:'instant'}); } }
-  q.addEventListener('input', filter);
 
   function renderAll(){
     // remember which term is at the top so the reader keeps their place
@@ -146,7 +114,7 @@
     else if(keep){ // initialise demos around the anchor first so heights match before we restore the scroll
       const el = document.getElementById(keep.id); const arts = $$('.term', content); const i = arts.indexOf(el);
       arts.slice(Math.max(0,i-3), i+6).forEach(a => { const d=$('.demo',a); io.unobserve(d); initDemo(d); }); }
-    filter();
+    dd.render(); if(sovOpen) ov.render();
     if(keep){ const el = document.getElementById(keep.id); if(el) settle(el, keep.off); }
   }
   function topTerm(){ return $$('.term', content).find(a => a.getBoundingClientRect().bottom > HDR + 16 && !a.classList.contains('hidden')); }
@@ -154,7 +122,123 @@
   $$('#lang button').forEach(b => b.addEventListener('click', () => window.__setLang(b.dataset.lang)));
 
   PH_NARROW.addEventListener('change', renderAll);
-  document.addEventListener('keydown', e => { if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){ e.preventDefault(); q.focus(); } if(e.key==='Escape' && document.activeElement===q){ q.value=''; q.dispatchEvent(new Event('input')); } });
+  document.addEventListener('keydown', e => { if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && !sovOpen && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); if(MQ_ICON.matches) openSov(); else q.focus(); } });
+
+  // ---------- search: one autocomplete model. Header input + dropdown on desktop, full-screen overlay on phones ----------
+  // (the old in-place page filtering is gone: typing no longer hides sections or scrolls the page; picking a result jumps to the term)
+  const tName = t => LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
+  const catName = id => { const c = CATS.find(x => x.id===id); return c ? (LANG==='ko' ? c.ko : LANG==='cn' ? c.zh : c.en) : ''; };
+  const DESC = {};  // lowercase-able plain description + example text per language, built on first use
+  const descOf = t => { const k = LANG+t.id; return DESC[k] || (DESC[k] = (t.desc+' '+t.ex).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&middot;/g,'·').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()); };
+  const MAX_HITS = 20;
+  // ranking: 0 current-language name prefix, 1 other-language name / id prefix, 2 current-language substring, 3 other-language / id substring, 4 description or example text
+  function searchTerms(raw){
+    const v = raw.trim().toLowerCase(); if(!v) return [];
+    const out = [];
+    TERMS.forEach((t, i) => {
+      const cur = tName(t), cl = cur.toLowerCase();
+      const alts = [['en', t.en], ['ko', t.ko], ['cn', t.zh]].filter(([l, s]) => l !== LANG && s).map(([l, s]) => ({s, lo: s.toLowerCase()}));
+      const idw = t.id.replace(/-/g, ' '); alts.push({s: idw, lo: idw, id: true});
+      const ci = cl.indexOf(v); let tier = -1, pos = 0, alt = null;
+      if(ci === 0) tier = 0;
+      else if((alt = alts.find(a => a.lo.startsWith(v)))) tier = 1;
+      else if(ci > 0){ tier = 2; pos = ci; }
+      else if((alt = alts.find(a => a.lo.includes(v)))){ tier = 3; pos = alt.lo.indexOf(v); }
+      else { const di = descOf(t).toLowerCase().indexOf(v); if(di >= 0){ tier = 4; pos = di; } }
+      if(tier >= 0) out.push({t, tier, pos, alt, i, len: cur.length});
+    });
+    out.sort((a, b) => a.tier - b.tier || a.pos - b.pos || a.len - b.len || a.i - b.i);
+    return out.slice(0, MAX_HITS);
+  }
+  const hl = (el, text, v) => { const i = v ? text.toLowerCase().indexOf(v) : -1; if(i < 0){ el.textContent = text; return el; }
+    const m = document.createElement('mark'); m.textContent = text.slice(i, i + v.length); el.append(text.slice(0, i), m, text.slice(i + v.length)); return el; };
+  const span = cls => { const s = document.createElement('span'); s.className = cls; return s; };
+
+  // generic combobox/listbox: o = {input, list, status, show(hasQuery, count), pick(term)}
+  function makeAC(o){
+    let res = [], act = -1;
+    const setActive = (i, scroll) => { act = i; [...o.list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+      if(i < 0){ o.input.removeAttribute('aria-activedescendant'); return; }
+      o.input.setAttribute('aria-activedescendant', o.list.id + '-o' + i);
+      const li = o.list.children[i]; if(scroll && li){ const top = li.offsetTop, bot = top + li.offsetHeight; if(top < o.list.scrollTop) o.list.scrollTop = top; else if(bot > o.list.scrollTop + o.list.clientHeight) o.list.scrollTop = bot - o.list.clientHeight; } };
+    function render(){
+      const raw = o.input.value, v = raw.trim().toLowerCase(); res = searchTerms(raw); o.list.textContent = '';
+      res.forEach((r, i) => { const li = document.createElement('li'); li.id = o.list.id + '-o' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); li.className = 'ac-o';
+        li.append(hl(span('ac-n'), tName(r.t), v));
+        const sub = span('ac-c'); sub.append(catName(r.t.cat));
+        if(r.alt){ sub.append(' · '); const a = hl(span(r.alt.id ? 'ac-alt mono' : 'ac-alt'), r.alt.s, v); sub.append(a); }
+        else if(r.tier === 4){ const d = descOf(r.t), s0 = Math.max(0, r.pos - 24); sub.append(' · '); sub.append(hl(span('ac-alt'), (s0 > 0 ? '…' : '') + d.slice(s0, r.pos + v.length + 64) + '…', v)); }
+        li.append(sub); o.list.append(li); });
+      o.input.setAttribute('aria-expanded', String(!!v && res.length > 0));
+      setActive(res.length ? 0 : -1, false);
+      o.show(!!v, res.length);
+      if(o.status) o.status(v ? (res.length ? nRes(res.length) : S('empty')) : ''); }
+    o.input.addEventListener('input', render);
+    o.input.addEventListener('keydown', e => {
+      if(e.isComposing || e.keyCode === 229) return;
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ if(!res.length) return; e.preventDefault(); setActive(e.key === 'ArrowDown' ? (act + 1) % res.length : (act - 1 + res.length) % res.length, true); }
+      else if(e.key === 'Enter' && act >= 0){ e.preventDefault(); o.pick(res[act].t); } });
+    o.list.addEventListener('mousedown', e => e.preventDefault());  // keep focus (and the keyboard) in the input
+    o.list.addEventListener('mousemove', e => { const li = e.target.closest('li'); if(li){ const i = [...o.list.children].indexOf(li); if(i !== act) setActive(i, false); } });
+    o.list.addEventListener('click', e => { const li = e.target.closest('li'); if(li){ const i = [...o.list.children].indexOf(li); if(res[i]) o.pick(res[i].t); } });
+    return {render, count: () => res.length};
+  }
+
+  // go to a term: same landing as a deep link (16px below the header), hash updated, heading focused + brief highlight
+  function goTerm(t, replace){
+    const el = document.getElementById('t-' + t.id); if(!el) return;
+    try{ history[replace ? 'replaceState' : 'pushState'](null, '', '#t-' + t.id); }catch(err){}
+    pin = null; prime(el); settle(el, null);
+    const hd = $('h3', el); if(hd){ hd.setAttribute('tabindex', '-1'); hd.focus({preventScroll:true}); }
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1700);
+  }
+
+  // desktop: dropdown under the header input
+  const qdrop = $('#qdrop'), qlist = $('#qlist'), qempty = $('#qempty');
+  const dd = makeAC({input: q, list: qlist,
+    show: (has, n) => { qdrop.hidden = !has || !q.matches(':focus'); qlist.hidden = n === 0; qempty.hidden = !(has && n === 0); cnt.textContent = has ? (n ? nRes(n) : '') : nTerms(total); },
+    pick: t => { q.value = ''; dd.render(); q.blur(); goTerm(t); } });
+  const closeDD = () => { qdrop.hidden = true; q.setAttribute('aria-expanded', 'false'); };
+  q.addEventListener('focus', () => { if(q.value.trim()) dd.render(); });
+  q.addEventListener('keydown', e => { if(e.key === 'Escape'){ e.preventDefault(); if(!qdrop.hidden) closeDD(); else if(q.value){ q.value = ''; dd.render(); } } });
+  document.addEventListener('pointerdown', e => { if(!qdrop.hidden && !e.target.closest('.search-wrap')) closeDD(); });
+  q.addEventListener('blur', () => setTimeout(() => { if(!q.matches(':focus')) closeDD(); }, 0));
+
+  // phones / narrow touch: icon button -> full-screen overlay
+  const MQ_ICON = matchMedia('(max-width:560px), (pointer:coarse) and (max-width:980px)');
+  const sov = $('#sov'), sq = $('#sq'), qbtn = $('#qbtn'), sclose = $('#sclose'), shint = $('#shint'), slist = $('#sq-list'), sempty = $('#sempty'), sstat = $('#sstat');
+  const INERT = ['#hdr', '.layout', 'footer.foot', '#totop'];
+  let sovOpen = false, sovPushed = false, backPending = false;
+  const ov = makeAC({input: sq, list: slist, status: m => { sstat.textContent = m; },
+    show: (has, n) => { shint.hidden = has; slist.hidden = n === 0; sempty.hidden = !(has && n === 0); },
+    pick: t => closeSov({pick: t}) });
+  const fitSov = () => { const vv = window.visualViewport; if(!vv || !sovOpen) return; sov.style.top = vv.offsetTop + 'px'; sov.style.height = vv.height + 'px'; };
+  function openSov(fromPop){
+    if(sovOpen) return; sovOpen = true;
+    sov.hidden = false; root.classList.add('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = true; });
+    sq.value = ''; ov.render(); fitSov(); sq.focus();  // focus inside the tap handler so iOS raises the keyboard
+    if(!fromPop){ try{ history.pushState({sov:1}, '', location.href); sovPushed = true; }catch(err){ sovPushed = false; } } else sovPushed = true;
+  }
+  function closeSov(opt){ opt = opt || {};
+    if(!sovOpen) return; sovOpen = false;
+    sov.hidden = true; sov.style.top = sov.style.height = ''; root.classList.remove('sov-open'); INERT.forEach(s => { const e = $(s); if(e) e.inert = false; });
+    sq.blur(); sq.value = '';
+    const wasPushed = sovPushed; sovPushed = false;
+    if(opt.pick){ goTerm(opt.pick, wasPushed); return; }  // replace the overlay's history entry with the term's hash: no junk entry left behind
+    if(wasPushed && !opt.fromPop){ backPending = true; history.back(); }
+    qbtn.focus({preventScroll:true});
+  }
+  qbtn.addEventListener('click', () => openSov());
+  sclose.addEventListener('click', () => closeSov());
+  sov.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ e.preventDefault(); closeSov(); }
+    else if(e.key === 'Tab'){ const f = [sq, sclose], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } });
+  addEventListener('popstate', e => {
+    if(backPending){ backPending = false; return; }
+    if(sovOpen) closeSov({fromPop:true});
+    else if(e.state && e.state.sov && MQ_ICON.matches) openSov(true); });
+  MQ_ICON.addEventListener('change', () => { if(sovOpen) closeSov(); });
+  if(window.visualViewport){ visualViewport.addEventListener('resize', fitSov); visualViewport.addEventListener('scroll', fitSov); }
 
   // scroll restoration: remember the top term (not the pixel offset, which changes as demos mount)
   const SKEY = 'uiux-glossary-pos';

@@ -8,10 +8,15 @@
     <div class="search-wrap" role="search">
     <label class="search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" data-i18n-attr="placeholder:qph;aria-label:qlabel" autocomplete="off">
+      <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="qlist" aria-autocomplete="list" aria-haspopup="listbox" data-i18n-attr="placeholder:qph;aria-label:qlabel" autocomplete="off" autocapitalize="off" spellcheck="false">
       <span class="count" id="qcount" role="status" aria-live="polite" aria-atomic="true"></span>
     </label>
+    <div class="ac-drop" id="qdrop" hidden>
+      <ul class="ac-list" id="qlist" role="listbox" data-i18n-attr="aria-label:sres"></ul>
+      <p class="ac-empty" id="qempty" data-i18n="empty" hidden></p>
     </div>
+    </div>
+    <button type="button" class="search-btn" id="qbtn" aria-haspopup="dialog" data-i18n-attr="aria-label:qlabel;title:qlabel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <div class="lang" role="group" data-i18n-attr="aria-label:langl" id="lang">
       <button type="button" data-lang="en" lang="en" aria-label="EN – English">EN</button><button type="button" data-lang="ko" lang="ko" aria-label="KO – Korean">KO</button><button type="button" data-lang="cn" lang="zh-Hans" aria-label="CN – Chinese">CN</button>
     </div>
@@ -40,11 +45,6 @@
       <span id="rmnote"></span>
     </div>
     <div id="content"></div>
-    <div class="empty" id="empty">
-      <p class="empty-msg" data-i18n="empty"></p>
-      <p class="empty-act"><button type="button" class="btn primary" id="qclear" data-i18n="qclear"></button></p>
-      <div class="empty-try"><span data-i18n="qtry"></span><span class="empty-sugg" id="qsugg"></span></div>
-    </div>
     <section class="sources" id="sources" aria-labelledby="sources-h">
       <h2 id="sources-h" data-i18n="srch"></h2>
       <p class="sources-lead" data-i18n="srclead"></p>
@@ -63,3 +63,16 @@
   </div>
 </footer>
 <button type="button" class="to-top" id="totop" data-i18n-attr="aria-label:totop;title:totop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="sov" id="sov" role="dialog" aria-modal="true" data-i18n-attr="aria-label:qlabel" hidden>
+  <div class="sov-bar">
+    <label class="sov-field">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="sq" type="search" role="combobox" aria-expanded="false" aria-controls="sq-list" aria-autocomplete="list" aria-haspopup="listbox" data-i18n-attr="aria-label:qlabel;placeholder:qlabel" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    </label>
+    <button type="button" class="sov-close" id="sclose" data-i18n="sclose"></button>
+  </div>
+  <p class="sov-hint" id="shint" data-i18n="shint"></p>
+  <ul class="ac-list" id="sq-list" role="listbox" data-i18n-attr="aria-label:sres" hidden></ul>
+  <p class="ac-empty" id="sempty" data-i18n="empty" hidden></p>
+  <p class="sr-only" id="sstat" role="status" aria-live="polite"></p>
+</div>
