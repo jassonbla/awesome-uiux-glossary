@@ -59,9 +59,8 @@
       const sub = nTerms(terms.length);
       const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}<small>${sub}</small></h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
-        const badge = (t.poteto==='only' ? '<span class="badge">@poteto</span>' : t.poteto ? `<span class="badge">${S('alsop')}</span>` : '') + (t.ethan==='only' ? '<span class="badge">@ethan11O1</span>' : t.ethan ? `<span class="badge">${S('alsoe')}</span>` : '');
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-        const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span>${badge}<a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
+        const art = h(`<article class="term" id="t-${t.id}"><h3><span>${nm}</span><a class="anchor" href="#t-${t.id}" aria-label="${nm} ${S('linkw')}">#</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
         art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });

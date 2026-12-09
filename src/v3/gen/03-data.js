@@ -29,7 +29,7 @@ const CATS = [
   {id:"c13", ko:"형식 기법과 논리", en:"Formal methods & logic", zh:"", get desc(){return Tx(29)}}
 ];
 
-// demo: key into DEMOS. poteto: true = also on @poteto's list; "only" = only on @poteto's list.
+// demo: key into DEMOS.
 const TERMS = [
 // c1
 {id:"touch-tolerance",cat:"c1",ko:"터치 허용 오차",en:"Touch tolerance (hit slop · touch target)",zh:"触摸容差",demo:"touch",
@@ -66,7 +66,7 @@ const TERMS = [
  get desc(){return Tx(50)},
  get ex(){return Tx(51)}},
 // c2
-{id:"perceived-latency",cat:"c2",ko:"체감 지연",en:"Perceived latency",zh:"感知延迟",poteto:true,demo:"latency",
+{id:"perceived-latency",cat:"c2",ko:"체감 지연",en:"Perceived latency",zh:"感知延迟",demo:"latency",
  get desc(){return Tx(52)},
  get ex(){return Tx(53)}},
 {id:"frame-pacing",cat:"c2",ko:"프레임 간격 안정성",en:"Frame pacing (frame-time consistency)",zh:"帧间隔稳定性",demo:"pacing",
@@ -87,7 +87,7 @@ const TERMS = [
 {id:"spatial-continuity",cat:"c2",ko:"공간 연속성",en:"Spatial continuity",zh:"空间连续性",demo:"spatial",
  get desc(){return Tx(64)},
  get ex(){return Tx(65)}},
-{id:"optimistic",cat:"c2",ko:"낙관적 업데이트",en:"Optimistic update (optimistic UI)",zh:"乐观更新",poteto:true,demo:"optimistic",
+{id:"optimistic",cat:"c2",ko:"낙관적 업데이트",en:"Optimistic update (optimistic UI)",zh:"乐观更新",demo:"optimistic",
  get desc(){return Tx(66)},
  get ex(){return Tx(67)}},
 {id:"progressive-rendering",cat:"c2",ko:"점진적 렌더링",en:"Progressive rendering",zh:"渐进式渲染",demo:"progressive",
@@ -113,7 +113,7 @@ const TERMS = [
  get desc(){return Tx(80)},
  get ex(){return Tx(81)}},
 // c4
-{id:"graceful-degradation",cat:"c4",ko:"우아한 성능 저하",en:"Graceful degradation",zh:"优雅降级",poteto:true,demo:"degrade",
+{id:"graceful-degradation",cat:"c4",ko:"우아한 성능 저하",en:"Graceful degradation",zh:"优雅降级",demo:"degrade",
  get desc(){return Tx(82)},
  get ex(){return Tx(83)}},
 {id:"progressive-enhancement",cat:"c4",ko:"점진적 향상",en:"Progressive enhancement",zh:"渐进增强",demo:"enhance",
@@ -166,13 +166,13 @@ const TERMS = [
  get desc(){return Tx(114)},
  get ex(){return Tx(115)}},
 // c6
-{id:"information-scent",cat:"c6",ko:"정보 향기",en:"Information scent",zh:"信息气味",poteto:true,demo:"scent",
+{id:"information-scent",cat:"c6",ko:"정보 향기",en:"Information scent",zh:"信息气味",demo:"scent",
  get desc(){return Tx(116)},
  get ex(){return Tx(117)}},
 {id:"information-foraging",cat:"c6",ko:"정보 채집 이론",en:"Information foraging theory",zh:"信息觅食",demo:"foraging",
  get desc(){return Tx(118)},
  get ex(){return Tx(119)}},
-{id:"progressive-disclosure",cat:"c6",ko:"점진적 공개",en:"Progressive disclosure",zh:"渐进式披露",poteto:true,demo:"disclosure",
+{id:"progressive-disclosure",cat:"c6",ko:"점진적 공개",en:"Progressive disclosure",zh:"渐进式披露",demo:"disclosure",
  get desc(){return Tx(120)},
  get ex(){return Tx(121)}},
 {id:"faceted-navigation",cat:"c6",ko:"패싯 내비게이션",en:"Faceted navigation (faceted search)",zh:"分面导航",demo:"facets",
@@ -253,26 +253,26 @@ const TERMS = [
  get desc(){return Tx(168)},
  get ex(){return Tx(169)}},
 // c12 game feel
-{id:"coyote-time",cat:"c12",ko:"코요테 타임",en:"Coyote time",poteto:"only",demo:"platformer",
+{id:"coyote-time",cat:"c12",ko:"코요테 타임",en:"Coyote time",demo:"platformer",
  get desc(){return Tx(170)},
  get ex(){return Tx(171)}},
-{id:"hitstop",cat:"c12",ko:"히트스톱",en:"Hitstop (hit stop · hit pause)",poteto:"only",demo:"hit",
+{id:"hitstop",cat:"c12",ko:"히트스톱",en:"Hitstop (hit stop · hit pause)",demo:"hit",
  get desc(){return Tx(172)},
  get ex(){return Tx(173)}},
-{id:"impact-frame",cat:"c12",ko:"임팩트 프레임",en:"Impact frame",poteto:"only",demo:"hit-impact",
+{id:"impact-frame",cat:"c12",ko:"임팩트 프레임",en:"Impact frame",demo:"hit-impact",
  get desc(){return Tx(174)},
  get ex(){return Tx(175)}},
 // c13 formal
-{id:"liveness",cat:"c13",ko:"라이브니스(활성 속성)",en:"Liveness",poteto:"only",demo:"liveness",
+{id:"liveness",cat:"c13",ko:"라이브니스(활성 속성)",en:"Liveness",demo:"liveness",
  get desc(){return Tx(176)},
  get ex(){return Tx(177)}},
-{id:"deadlock-freedom",cat:"c13",ko:"교착 상태 없음",en:"Deadlock freedom",poteto:"only",demo:"deadlock",
+{id:"deadlock-freedom",cat:"c13",ko:"교착 상태 없음",en:"Deadlock freedom",demo:"deadlock",
  get desc(){return Tx(178)},
  get ex(){return Tx(179)}},
-{id:"linearizability",cat:"c13",ko:"선형화 가능성",en:"Linearizability",poteto:"only",demo:"linear",
+{id:"linearizability",cat:"c13",ko:"선형화 가능성",en:"Linearizability",demo:"linear",
  get desc(){return Tx(180)},
  get ex(){return Tx(181)}},
-{id:"vacuously-true",cat:"c13",ko:"공허한 참",en:"Vacuously true",poteto:"only",demo:"vacuous",
+{id:"vacuously-true",cat:"c13",ko:"공허한 참",en:"Vacuously true",demo:"vacuous",
  get desc(){return Tx(182)},
  get ex(){return Tx(183)}}
 ];

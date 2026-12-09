@@ -354,7 +354,7 @@ Make the user’s trust in the system match the system’s real capability. Both
 
 ## Game feel
 
-Game-dev terms from @poteto’s list. They apply just as well to the “feel” of app UI.
+Game-dev terms. They apply just as well to the “feel” of app UI.
 
 ### Coyote time
 
@@ -370,7 +370,7 @@ A treatment that inverts the screen for 1–2 frames at the moment of collision,
 
 ## Formal methods & logic
 
-Distributed-systems and formal-verification terms from @poteto’s list. The vocabulary for “will this UI ever finish, and can it get tangled up?”
+Distributed-systems and formal-verification terms. The vocabulary for “will this UI ever finish, and can it get tangled up?”
 
 ### Liveness
 
@@ -390,7 +390,7 @@ A statement like “every X is Y” is automatically true when there are no X at
 
 ## Visual styles
 
-From @ethan11O1’s list (Visual Styles). Names for the overall “vibe” of a screen. Know the name and you can ask for it precisely, from an AI or a designer.
+Names for the overall “vibe” of a screen. Know the name and you can ask for it precisely, from an AI or a designer.
 
 ### Bento grid
 
@@ -434,7 +434,7 @@ Renders an image’s brightness using values between just two colors. Dark areas
 
 ## Lighting & texture
 
-From @ethan11O1’s list (Lighting & Texture). Vocabulary for adding light, shadow, and surface feel to a flat screen.
+Vocabulary for adding light, shadow, and surface feel to a flat screen.
 
 ### Glow effect
 
@@ -478,7 +478,7 @@ Unlike frosted glass that merely blurs the background, it’s a glass look that 
 
 ## Animation
 
-From @ethan11O1’s list (Animation). Spring, overshoot, hitstop, and impact frame are already in earlier categories, so this one carries the remaining 8.
+Spring, overshoot, hitstop, and impact frame are already in earlier categories, so this one carries the remaining 8.
 
 ### Staggered animation
 
@@ -514,7 +514,7 @@ A technique that makes layout-change animations easy. Measure the first position
 
 ## Mouse interactions
 
-From @ethan11O1’s list (Mouse Interactions). Techniques that create a “living” feel on desktops where a cursor moves. Always keep in mind that touch devices have no hover.
+Techniques that create a “living” feel on desktops where a cursor moves. Always keep in mind that touch devices have no hover.
 
 ### Magnetic button
 
@@ -558,7 +558,7 @@ An effect where the center of a gradient follows the cursor position. It gives a
 
 ## Scrolling
 
-From @ethan11O1’s list (Scrolling). Scroll snap is already covered, so this one carries the remaining 9.
+Scroll snap is already covered, so this one carries the remaining 9.
 
 ### Parallax scrolling
 
@@ -598,7 +598,7 @@ Reaching the bottom automatically loads the next items, so the list goes on endl
 
 ## Typography effects
 
-From @ethan11O1’s list (Typography). Effects that move or process letters. Use them only as far as they don’t get in the way of reading.
+Effects that move or process letters. Use them only as far as they don’t get in the way of reading.
 
 ### Kinetic typography
 
@@ -642,7 +642,7 @@ An effect that slices letters or an image into pieces, misaligns them, and split
 
 ## Layout
 
-From @ethan11O1’s list (Layout). Names for patterns that divide up the screen.
+Names for patterns that divide up the screen.
 
 ### Masonry layout
 
@@ -686,7 +686,7 @@ A screen that shows an enlarged image or video over a dark backdrop when you tap
 
 ## UX patterns
 
-From @ethan11O1’s list (UX Patterns). Drag and drop, progressive disclosure, rubber band, coyote time, optimistic UI, and perceived latency are already covered, so this one carries the remaining 7.
+Drag and drop, progressive disclosure, rubber band, coyote time, optimistic UI, and perceived latency are already covered, so this one carries the remaining 7.
 
 ### Command palette
 

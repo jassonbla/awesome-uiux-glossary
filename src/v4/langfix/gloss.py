@@ -23,11 +23,6 @@ fixes=[
  (967,'cn','像日式便当（bento）的隔间一样','像日式便当的隔间一样'),
 ]
 for i,l,a,b in fixes: rep(i,l,a,b)
-# ethan category labels in parentheses
-for i,en,cn in [(959,'Visual Styles','视觉风格'),(960,'Lighting & Texture','光影与质感'),(961,'Animation','动画'),(962,'Mouse Interactions','鼠标交互'),
-                (963,'Scrolling','滚动'),(964,'Typography','字体排印'),(965,'Layout','布局'),(966,'UX Patterns','UX 模式')]:
-    rep(i,'cn','（'+en+'）','（'+cn+'）')
-    rep(i,'ko','('+en+')','')
 fixes2=[
  (792,'ko','Small caption text for legal and metadata','법적 고지와 메타데이터용 작은 캡션 텍스트'),
  (804,'ko','>VAT 포함</span>','>부가세 포함</span>'),
