@@ -2,11 +2,7 @@
 
 An interactive, self-contained, single-file HTML glossary of 151 UI/UX and interaction terms across 21 categories, each with a live demo.
 
-Despite the name, this is an interactive glossary rather than a typical awesome link list.
-
-Live: [https://awesome-uiux-glossary.vercel.app](https://awesome-uiux-glossary.vercel.app) (interactive demos for every term, in English, Korean and Chinese)
-
-This README holds the full glossary in English, so you can read every term and definition here.
+Live: [https://awesome-uiux-glossary.vercel.app](https://awesome-uiux-glossary.vercel.app)
 
 ## Contents
 

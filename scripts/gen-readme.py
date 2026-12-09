@@ -65,11 +65,7 @@ def main():
     L.append("An interactive, self-contained, single-file HTML glossary of 151 UI/UX and interaction "
              "terms across 21 categories, each with a live demo.")
     L.append("")
-    L.append("Despite the name, this is an interactive glossary rather than a typical awesome link list.")
-    L.append("")
-    L.append(f"Live: [{LIVE}]({LIVE}) (interactive demos for every term, in English, Korean and Chinese)")
-    L.append("")
-    L.append("This README holds the full glossary in English, so you can read every term and definition here.")
+    L.append(f"Live: [{LIVE}]({LIVE})")
     L.append("")
     L.append("## Contents")
     L.append("")
