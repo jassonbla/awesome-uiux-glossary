@@ -6,7 +6,7 @@ Sources (the same files build.sh concatenates into index.html):
   src/v3/gen/13-data-v2.js   categories c14-c21 and their terms
   src/v3/gen/i18n-dict.js    translation dictionary; index 0 of each entry is English
 
-Definitions and "In the UI" examples are copied verbatim. Inline HTML in the data
+Definitions are copied verbatim. The "In the UI" examples are intentionally left out of the README. Inline HTML in the data
 (<code>, <em>, <kbd>) is valid Markdown and is kept as is. Requires node.
 """
 import json
@@ -90,9 +90,6 @@ def main():
             L.append("")
             L.append(t["desc"])
             L.append("")
-            if t["ex"]:
-                L.append(f"**In the UI:** {t['ex']}")
-                L.append("")
 
     L.append("## Credits")
     L.append("")
