@@ -1,7 +1,7 @@
 // ---------- c1 ----------
 DEMOS.touch = root => {
   const s = shell(root, Tx(189));
-  s.add(chk(Tx(190), false, v => root.classList.toggle('show-hit', v)));
+  s.add(chk(Tx(190), true, v => root.classList.toggle('show-hit', v))); root.classList.add('show-hit');  // hit areas shown by default
   s.body.innerHTML = pairHTML(Tx(191), Tx(192), side => `<div class="${side==='good'?'loose':''}"><div class="tt-stage"></div></div><div class="readout"></div>`);
   $$('.panel', s.body).forEach(p => {
     const st = $('.tt-stage', p), ro = $('.readout', p); let hit=0, miss=0;

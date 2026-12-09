@@ -815,15 +815,15 @@ footer.foot{font-size:.8125rem}
 .toc li a{padding-left:var(--toc-pad)}
 /* --- heading anchor: the heading text itself is the link; a muted link icon appears after it on hover / focus-visible (always faint on touch) --- */
 /* the h3 is a flex row, so the link is a blockified flex item sized to its text; 2px vertical padding (-2px margin) makes the target >=24px tall without moving the layout */
-.term h3 a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
-.term h3 a.anchor:hover{background:none;text-decoration:none}
-.term h3 .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
+:is(.term h3, section.cat h2) a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
+:is(.term h3, section.cat h2) a.anchor:hover{background:none;text-decoration:none}
+:is(.term h3, section.cat h2) .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
 @media (hover:hover) and (pointer:fine){
-  .term h3 a.anchor:hover .anchor-ico{opacity:1}
+  :is(.term h3, section.cat h2) a.anchor:hover .anchor-ico{opacity:1}
 }
-.term h3 a.anchor:focus-visible .anchor-ico{opacity:1}
+:is(.term h3, section.cat h2) a.anchor:focus-visible .anchor-ico{opacity:1}
 @media (hover:none){
-  .term h3 .anchor-ico{opacity:.45}
+  :is(.term h3, section.cat h2) .anchor-ico{opacity:.45}
 }
 /* link-copied toast */
 .copy-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 12px;background:var(--fg);color:var(--bg);font-size:.8125rem;line-height:1.3;border:1px solid var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
@@ -833,7 +833,13 @@ footer.foot{font-size:.8125rem}
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
 .nowrap{white-space:nowrap}
-.term h3 .anchor-tail{white-space:nowrap}
+:is(.term h3, section.cat h2) .anchor-tail{white-space:nowrap}
+
+/* --- object constancy demo: label column sized to the longest city name (subgrid shares it across rows), labels never wrap --- */
+.oc-list{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:8px}
+.oc-row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;gap:0 8px}
+.oc-row .nm{width:auto;white-space:nowrap}
+.oc-row .bar{max-width:100%}
 </style></head>
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
@@ -1317,7 +1323,7 @@ const store = (() => { const mem={}; return {
 // ---------- c1 ----------
 DEMOS.touch = root => {
   const s = shell(root, Tx(189));
-  s.add(chk(Tx(190), false, v => root.classList.toggle('show-hit', v)));
+  s.add(chk(Tx(190), true, v => root.classList.toggle('show-hit', v))); root.classList.add('show-hit');  // hit areas shown by default
   s.body.innerHTML = pairHTML(Tx(191), Tx(192), side => `<div class="${side==='good'?'loose':''}"><div class="tt-stage"></div></div><div class="readout"></div>`);
   $$('.panel', s.body).forEach(p => {
     const st = $('.tt-stage', p), ro = $('.readout', p); let hit=0, miss=0;
@@ -3392,15 +3398,18 @@ DEMOS['swipe-actions'] = root => {
   const PH_NARROW = matchMedia('(max-width: 560px)');
   function fitPlaceholder(){ if(PH_NARROW.matches) q.placeholder = S('qphShort'); }
 
+  // heading link markup shared by category (h2) and term (h3) headings: the heading text is the link; last word + chain icon kept together
+  const LINK_ICO = '<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  const headingLink = (id, text) => { const m = text.match(/^(.*?)(\S+)$/s); return `<a class="anchor" href="#${id}">${m ? m[1] : ''}<span class="anchor-tail">${m ? m[2] : text}${LINK_ICO}</span></a>`; };
   function build(){
     content.textContent = ''; toc.textContent = ''; chips.textContent = '';
     CATS.forEach(c => {
       const terms = TERMS.filter(t => t.cat===c.id);
       const name = LANG==='ko' ? c.ko : LANG==='cn' ? c.zh : c.en;
-      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
+      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${headingLink(c.id, name)}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-        const art = h(`<article class="term" id="t-${t.id}"><h3><a class="anchor" href="#t-${t.id}">${(()=>{const m=nm.match(/^(.*?)(\S+)$/s); return m[1]+'<span class="anchor-tail">'+m[2]+'<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>'})()}</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
+        const art = h(`<article class="term" id="t-${t.id}"><h3>${headingLink('t-'+t.id, nm)}</h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
         art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });

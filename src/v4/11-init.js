@@ -51,15 +51,18 @@
   const PH_NARROW = matchMedia('(max-width: 560px)');
   function fitPlaceholder(){ if(PH_NARROW.matches) q.placeholder = S('qphShort'); }
 
+  // heading link markup shared by category (h2) and term (h3) headings: the heading text is the link; last word + chain icon kept together
+  const LINK_ICO = '<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  const headingLink = (id, text) => { const m = text.match(/^(.*?)(\S+)$/s); return `<a class="anchor" href="#${id}">${m ? m[1] : ''}<span class="anchor-tail">${m ? m[2] : text}${LINK_ICO}</span></a>`; };
   function build(){
     content.textContent = ''; toc.textContent = ''; chips.textContent = '';
     CATS.forEach(c => {
       const terms = TERMS.filter(t => t.cat===c.id);
       const name = LANG==='ko' ? c.ko : LANG==='cn' ? c.zh : c.en;
-      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${name}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
+      const sec = h(`<section class="cat" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 id="${c.id}-h">${headingLink(c.id, name)}</h2><p class="cat-desc">${c.desc}</p></header></section>`);
       terms.forEach(t => {
         const nm = LANG==='ko' ? t.ko : LANG==='cn' ? t.zh : t.en;
-        const art = h(`<article class="term" id="t-${t.id}"><h3><a class="anchor" href="#t-${t.id}">${(()=>{const m=nm.match(/^(.*?)(\S+)$/s); return m[1]+'<span class="anchor-tail">'+m[2]+'<svg class="anchor-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>'})()}</a></h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
+        const art = h(`<article class="term" id="t-${t.id}"><h3>${headingLink('t-'+t.id, nm)}</h3><p class="desc">${t.desc}</p><p class="ex"><b>${S('inui')}</b>${t.ex}</p><div class="demo" role="group" aria-label="${nm} ${S('demow')}"></div></article>`);
         art.dataset.search = BLOB[t.id];
         sec.appendChild(art);
       });

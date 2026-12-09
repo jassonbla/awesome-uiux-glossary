@@ -162,15 +162,15 @@ footer.foot{font-size:.8125rem}
 .toc li a{padding-left:var(--toc-pad)}
 /* --- heading anchor: the heading text itself is the link; a muted link icon appears after it on hover / focus-visible (always faint on touch) --- */
 /* the h3 is a flex row, so the link is a blockified flex item sized to its text; 2px vertical padding (-2px margin) makes the target >=24px tall without moving the layout */
-.term h3 a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
-.term h3 a.anchor:hover{background:none;text-decoration:none}
-.term h3 .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
+:is(.term h3, section.cat h2) a.anchor{color:inherit;text-decoration:none;cursor:pointer;background:none;padding:2px 0;margin:-2px 0}
+:is(.term h3, section.cat h2) a.anchor:hover{background:none;text-decoration:none}
+:is(.term h3, section.cat h2) .anchor-ico{display:inline;width:.875rem;height:.875rem;margin-left:6px;vertical-align:-.08em;color:var(--muted);opacity:0;transition:opacity .12s ease-out}
 @media (hover:hover) and (pointer:fine){
-  .term h3 a.anchor:hover .anchor-ico{opacity:1}
+  :is(.term h3, section.cat h2) a.anchor:hover .anchor-ico{opacity:1}
 }
-.term h3 a.anchor:focus-visible .anchor-ico{opacity:1}
+:is(.term h3, section.cat h2) a.anchor:focus-visible .anchor-ico{opacity:1}
 @media (hover:none){
-  .term h3 .anchor-ico{opacity:.45}
+  :is(.term h3, section.cat h2) .anchor-ico{opacity:.45}
 }
 /* link-copied toast */
 .copy-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;padding:8px 12px;background:var(--fg);color:var(--bg);font-size:.8125rem;line-height:1.3;border:1px solid var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
@@ -180,5 +180,11 @@ footer.foot{font-size:.8125rem}
 :root{--measure:36.5rem}
 .desc,.ex,section.cat .cat-desc,.hero p{max-width:min(var(--measure),100%)}
 .nowrap{white-space:nowrap}
-.term h3 .anchor-tail{white-space:nowrap}
+:is(.term h3, section.cat h2) .anchor-tail{white-space:nowrap}
+
+/* --- object constancy demo: label column sized to the longest city name (subgrid shares it across rows), labels never wrap --- */
+.oc-list{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;column-gap:8px}
+.oc-row{display:grid;grid-template-columns:subgrid;grid-column:1/-1;gap:0 8px}
+.oc-row .nm{width:auto;white-space:nowrap}
+.oc-row .bar{max-width:100%}
 </style>
