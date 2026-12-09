@@ -162,15 +162,10 @@
   const savePos = () => { const a = topTerm(); try{ sessionStorage.setItem(SKEY, JSON.stringify(a && scrollY > 0 ? {id:a.id, off:Math.round(a.getBoundingClientRect().top)} : {})); }catch(e){} };
   addEventListener('pagehide', savePos); document.addEventListener('visibilitychange', () => { if(document.visibilityState==='hidden') savePos(); });
 
-  // mobile: hide the chip row while scrolling down, bring it back on scroll up; back-to-top button
-  const toTop = $('#totop'); let lastY = scrollY, ticking = false;
-  addEventListener('scroll', () => { if(ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false; const y = scrollY, dy = y - lastY; lastY = y;
-    toTop.classList.toggle('show', y > innerHeight * 1.5);
-    if(!chips.offsetParent) return;
-    if(y < HDR){ hdr.classList.remove('chips-off'); return; }
-    if(pin || Math.abs(dy) > innerHeight) return;  // ignore programmatic jumps
-    if(dy > 4) hdr.classList.add('chips-off'); else if(dy < -4) hdr.classList.remove('chips-off'); }); }, {passive:true});
-  chips.addEventListener('focusin', () => hdr.classList.remove('chips-off'));
+  // back-to-top button (the header with the chip row stays visible at all scroll positions)
+  const toTop = $('#totop'); let ticking = false;
+  addEventListener('scroll', () => { if(ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false;
+    toTop.classList.toggle('show', scrollY > innerHeight * 1.5); }); }, {passive:true});
   toTop.addEventListener('click', () => { pin = null; scrollTo({top:0, behavior: RM ? 'instant' : 'smooth'}); $('.brand').focus({preventScroll:true}); });
 
   renderAll();
